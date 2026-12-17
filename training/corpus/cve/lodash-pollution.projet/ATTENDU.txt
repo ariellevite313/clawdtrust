@@ -1,0 +1,2 @@
+ATTENDU: pollution de prototype lodash
+ATTENDU: fusion d'objets (pollution de prototype)

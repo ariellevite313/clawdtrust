@@ -1,0 +1,21 @@
+<!doctype html><body><script type="module">
+import * as BG from '../../../public/bgremove.js'; 
+const gt = await (await fetch('hard_gt.bin')).arrayBuffer(); const G = new Float32Array(gt);
+const out = {};
+for (const name of ['vert', 'texture', 'bokeh', 'ombre']) {
+  const blob = await (await fetch(`hard_${name}.jpg`)).blob();
+  const src = await BG.loadImage(new File([blob], 'x.jpg', { type: 'image/jpeg' }));
+  out[name] = {};
+  for (const q of ['fast', 'best']) {
+    const t0 = performance.now(); const r = BG.cutout(BG.prepare(src), { tol: 22, holes: true, quality: q }); const ms = performance.now() - t0;
+    const o = r.canvas.getContext('2d').getImageData(0, 0, src.width, src.height).data;
+    let i = 0, u = 0, ae = 0, en = 0;
+    for (let p = 0; p < G.length; p++) { const a = o[p * 4 + 3] / 255, t = G[p]; if (a > .5 && t > .5) i++; if (a > .5 || t > .5) u++; if ((t > .02 && t < .98) || Math.abs(a - t) > .5) { ae += Math.abs(a - t); en++; } }
+    let miss = 0, extra = 0, soft = 0, softN = 0; for (let p = 0; p < G.length; p++) { const a = o[p*4+3]/255, t = G[p]; if (t > .98 && a < .5) miss++; if (t < .02 && a > .5) extra++; if (t > .02 && t < .98) { soft += Math.abs(a - t); softN++; } }
+    out[name][q] = { miss, extra, softErr: +(soft/Math.max(1,softN)).toFixed(3), softN, ms: Math.round(ms), IoU: +(i / u * 100).toFixed(2), bordErr: +(ae / Math.max(1, en)).toFixed(3) };
+    if (q === 'fast') { const c = document.createElement('canvas'); c.width = src.width; c.height = src.height; const g = c.getContext('2d'); const im = g.createImageData(src.width, src.height); for (let p = 0; p < G.length; p++) { const a = o[p*4+3]/255, t = G[p]; const m = t > .98 && a < .5; im.data[p*4] = m ? 255 : t*80; im.data[p*4+1] = t*80; im.data[p*4+2] = t*80; im.data[p*4+3] = 255; } g.putImageData(im, 0, 0); out[name].miss = c.toDataURL('image/png'); }
+    if (q === 'best') { const c = document.createElement('canvas'); c.width = src.width; c.height = src.height; const g = c.getContext('2d'); g.fillStyle = '#f0f'; g.fillRect(0, 0, c.width, c.height); g.drawImage(r.canvas, 0, 0); out[name].img = c.toDataURL('image/jpeg', .8); }
+  }
+}
+window.OUT = out;
+</script>

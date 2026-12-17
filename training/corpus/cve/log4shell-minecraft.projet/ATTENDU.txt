@@ -1,0 +1,2 @@
+ATTENDU: Log4Shell
+ATTENDU: journal Log4j

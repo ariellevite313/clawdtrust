@@ -1,0 +1,21 @@
+# À copier dans le projet à protéger : .github/workflows/clawdtrust.yml
+name: ClawdTrust
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pull-requests: write     # pour le commentaire de résumé
+  security-events: write   # pour l'onglet Security (SARIF)
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Remplacer @v1 par l'empreinte du commit (bonne pratique, ClawdTrust le signale lui-même)
+      - uses: ClawdTrust/clawdtrust@v1
+        with:
+          echec-si: high

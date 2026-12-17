@@ -1,0 +1,93 @@
+name: ClawdTrust
+description: Analyse de sécurité du code (secrets, injections, accès, jeux, contrats, dépendances) avec suivi des données entre fichiers.
+author: ClawdTrust
+branding:
+  icon: shield
+  color: blue
+inputs:
+  chemin:
+    description: Dossier à analyser
+    default: "."
+  echec-si:
+    description: Faire échouer le contrôle à partir de ce niveau (crit, high, med, low, jamais)
+    default: "high"
+  fichiers-modifies:
+    description: Sur une pull request, ne signaler que les fichiers modifiés (true/false)
+    default: "true"
+  commentaire-pr:
+    description: Publier le résumé en commentaire de la pull request (true/false)
+    default: "true"
+  commentaires-lignes:
+    description: Commenter directement les lignes modifiées où une faille est trouvée, avec la correction proposée (true/false)
+    default: "true"
+  sarif:
+    description: Envoyer les résultats dans l'onglet Security de GitHub (true/false)
+    default: "true"
+  hors-ligne:
+    description: Ne pas interroger OSV.dev (true/false)
+    default: "false"
+outputs:
+  score:
+    description: Score de sécurité sur 100
+    value: ${{ steps.analyse.outputs.score }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+    - id: analyse
+      shell: bash
+      env:
+        CT_CHEMIN: ${{ inputs.chemin }}
+        CT_MODIFIES: ${{ inputs.fichiers-modifies }}
+        CT_HORS_LIGNE: ${{ inputs.hors-ligne }}
+        CT_BASE: ${{ github.base_ref }}
+        CT_ECHEC: ${{ inputs.echec-si }}
+      run: |
+        OPTS=()
+        if [ "$CT_HORS_LIGNE" = "true" ]; then OPTS+=(--hors-ligne); fi
+        if [ "$CT_MODIFIES" = "true" ] && [ -n "$CT_BASE" ]; then
+          git fetch --no-tags --depth=200 origin "$CT_BASE" || true
+          OPTS+=(--modifies-depuis "origin/$CT_BASE")
+        fi
+        set +e
+        node "$GITHUB_ACTION_PATH/cli.js" "$CT_CHEMIN" "${OPTS[@]}" --echec-si "$CT_ECHEC" --sorties sarif=clawdtrust.sarif,markdown=clawdtrust.md,json=clawdtrust.json,pr-review=clawdtrust-review.json
+        echo "code=$?" >> "$GITHUB_OUTPUT"
+        set -e
+        cat clawdtrust.md >> "$GITHUB_STEP_SUMMARY"
+        echo "score=$(node -e 'console.log(require("./clawdtrust.json").score)')" >> "$GITHUB_OUTPUT"
+    - if: inputs.commentaire-pr == 'true' && github.event_name == 'pull_request'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR: ${{ github.event.pull_request.number }}
+      run: |
+        gh pr comment "$PR" --body-file clawdtrust.md --edit-last 2>/dev/null \
+          || gh pr comment "$PR" --body-file clawdtrust.md \
+          || echo "Commentaire impossible : vérifier la permission pull-requests write."
+    - if: inputs.commentaires-lignes == 'true' && github.event_name == 'pull_request'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR: ${{ github.event.pull_request.number }}
+        REPO: ${{ github.repository }}
+        SHA: ${{ github.event.pull_request.head.sha }}
+      run: |
+        N=$(node -e 'console.log(require("./clawdtrust-review.json").comments.length)')
+        if [ "$N" = "0" ]; then echo "Aucune alerte sur les lignes modifiées."; exit 0; fi
+        node -e 'const r=require("./clawdtrust-review.json");r.commit_id=process.env.SHA;require("fs").writeFileSync("clawdtrust-review.json",JSON.stringify(r))'
+        gh api "repos/$REPO/pulls/$PR/reviews" --method POST --input clawdtrust-review.json >/dev/null \
+          || echo "Commentaires sur les lignes impossibles : vérifier la permission pull-requests write."
+    - if: inputs.sarif == 'true'
+      uses: github/codeql-action/upload-sarif@v3
+      continue-on-error: true
+      with:
+        sarif_file: clawdtrust.sarif
+        category: clawdtrust
+    - shell: bash
+      env:
+        CT_CODE: ${{ steps.analyse.outputs.code }}
+      run: |
+        if [ "$CT_CODE" != "0" ]; then echo "::error::ClawdTrust a trouvé des alertes bloquantes (voir le résumé)."; exit 1; fi
+        echo "ClawdTrust : aucune alerte bloquante."

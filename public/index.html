@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ClawdTrust · Catch the flaws before they get expensive</title>
+<meta name="description" content="Security scanner for code, APIs and websites. Every flaw explained, with a one-click fix. Post-quantum ready.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="logo.png">
+<link rel="preload" href="fonts/geist-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="wallet.js">
+<link rel="modulepreload" href="fx.js">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" width="0" height="0">
+
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 8.5h8M4 15.5h16" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.4"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="M7.5 10l4.5 4.5 4.5-4.5"/></symbol>
+<symbol id="arrow-up" viewBox="0 0 24 24"><path d="M12 18.5V6M6.8 11.2L12 6l5.2 5.2"/></symbol>
+<symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5.5 12h12.5M13 7l5 5-5 5"/></symbol>
+<symbol id="eye-off" viewBox="0 0 24 24"><path d="M3.5 12s3-5.5 8.5-5.5c1.6 0 3 .5 4.2 1.1M20.5 12s-3 5.5-8.5 5.5c-1.6 0-3-.5-4.2-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M4.5 19.5l15-15"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5M9 13h6M9 16.5h4"/></symbol>
+<symbol id="attach" viewBox="0 0 24 24"><path d="M19 11.5l-6.8 6.8a4.2 4.2 0 0 1-6-6l7.4-7.4a2.8 2.8 0 0 1 4 4L10.3 16.2a1.4 1.4 0 0 1-2-2L15 7.5"/></symbol>
+<symbol id="branch" viewBox="0 0 24 24"><circle cx="7" cy="5.5" r="2"/><circle cx="7" cy="18.5" r="2"/><circle cx="17" cy="8.5" r="2"/><path d="M7 7.5v9M17 10.5c0 3.5-4.5 3.2-9.2 6.4"/></symbol>
+<symbol id="pull" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/><path d="M6.5 7.5v9M17.5 16.5V9.5a3 3 0 0 0-3-3H11M13 4.5l-2 2 2 2"/></symbol>
+<symbol id="merge" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="12" r="2"/><path d="M6.5 7.5v9M6.5 7.5c0 3.2 3 4.5 9 4.5"/></symbol>
+<symbol id="commit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M3.5 12h5.3M15.2 12h5.3"/></symbol>
+<symbol id="editor" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 8.5h17M10 12.5l-2 1.8 2 1.8M14 12.5l2 1.8-2 1.8"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5S14.3 18.1 12 20.5M12 3.5C9.7 5.9 8.6 8.7 8.6 12s1.1 6.1 3.4 8.5"/></symbol>
+<symbol id="braces" viewBox="0 0 24 24"><path d="M9 4.5c-2 0-2.5 1-2.5 2.5v2.5c0 1.3-.8 2.5-2 2.5 1.2 0 2 1.2 2 2.5V17c0 1.5.5 2.5 2.5 2.5M15 4.5c2 0 2.5 1 2.5 2.5v2.5c0 1.3.8 2.5 2 2.5-1.2 0-2 1.2-2 2.5V17c0 1.5-.5 2.5-2.5 2.5"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M19.5 8V6.5a2 2 0 0 0-2-2h-11a2.5 2.5 0 0 0 0 5h13a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2h-12a2.5 2.5 0 0 1-2.5-2.5V7"/><circle cx="16.5" cy="14" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pipeline" viewBox="0 0 24 24"><rect x="3.5" y="4" width="6" height="6" rx="1.8"/><rect x="14.5" y="14" width="6" height="6" rx="1.8"/><path d="M9.5 7h3.5a2.5 2.5 0 0 1 2.5 2.5V14"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M4.5 10.5L12 4.5l7.5 6V18a1.5 1.5 0 0 1-1.5 1.5h-3.5v-5h-5v5H6A1.5 1.5 0 0 1 4.5 18z"/></symbol>
+<symbol id="seal" viewBox="0 0 24 24"><path d="M12 3.5l2.2 1.7 2.8-.2.8 2.7 2.3 1.6-1 2.7 1 2.7-2.3 1.6-.8 2.7-2.8-.2L12 20.5l-2.2-1.7-2.8.2-.8-2.7-2.3-1.6 1-2.7-1-2.7 2.3-1.6.8-2.7 2.8.2z"/><path d="M9 12.2l2.1 2.1L15 10.3"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 4.5v10M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+<symbol id="diff" viewBox="0 0 24 24"><path d="M12 4.5v7M8.5 8h7M8.5 16.5h7M5 20h14"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6"/><path d="M12 3.5v1.8M12 18.7v1.8M3.5 12h1.8M18.7 12h1.8M6 6l1.3 1.3M16.7 16.7L18 18M6 18l1.3-1.3M16.7 7.3L18 6"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M19.5 14.2A7.5 7.5 0 0 1 9.8 4.5a7.5 7.5 0 1 0 9.7 9.7z"/></symbol>
+<symbol id="logout" viewBox="0 0 24 24"><path d="M14 4.5H7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h7M10.5 12h9M16.5 8.5L20 12l-3.5 3.5"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 4.5l8.5 15h-17z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.2l2.6 2.6 4.8-5.2"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M15.5 5.7a3 3 0 0 1 0 5.6M17 14.3a5.5 5.5 0 0 1 3.5 4.7"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+
+<symbol id="rings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M5 6.5v11M9.3 8.5v7M13.6 10v4M17.9 11v2"/></symbol>
+<symbol id="radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-4.5"/><circle cx="15.6" cy="8.9" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="scan-text" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 9h8M8 12h8M8 15h5"/></symbol>
+<symbol id="film" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M10 9.3v5.4l4.6-2.7z"/></symbol>
+<symbol id="cutout" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3" stroke-dasharray="2.2 2.4"/><path d="M8 16.5c0-2.4 1.8-4 4-4s4 1.6 4 4"/><circle cx="12" cy="9" r="2.3"/></symbol>
+<symbol id="image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-4.6-4.6L8 19.5"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+</svg>
+<header class="top" id="top">
+  <a class="brand" href="/" aria-label="ClawdTrust"><span class="lg lg-glyph lg-ct"></span></a>
+  <nav class="top-r">
+    <button class="btn sm ghost" type="button" data-open-login data-i18n="signIn">Sign in</button>
+    <button class="btn sm dark" type="button" data-open-login data-i18n="signUp">Sign up</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Accueil : une question, une barre de saisie, quelques idées. Le reste se découvre en défilant. -->
+  <section class="hero">
+    <h1 class="obh" id="heroTitle" data-i18n="heroAsk">What are we checking today?</h1>
+    <form class="ask" id="ask" action="app.html" method="get">
+      <textarea name="q" id="askIn" rows="1" autocomplete="off" enterkeyhint="go" placeholder="GitHub link, site or code" data-i18n-ph="askPh"></textarea>
+      <div class="ask-row"><a class="ask-plus" href="app.html" aria-label="Open the app"><svg class="i"><use href="#plus"/></svg></a><button class="ask-go" type="submit" aria-label="Analyze"><svg class="i"><use href="#arrow-up"/></svg></button></div>
+    </form>
+    <ul class="ideas">
+      <li><a href="app.html?tool=github"><svg class="i"><use href="#branch"/></svg><span data-i18n="sg1">Scan a GitHub repository</span></a></li>
+      <li><a href="app.html?tool=site"><svg class="i"><use href="#globe"/></svg><span data-i18n="sg2">Check a website</span></a></li>
+      <li><a href="app.html?tool=video"><svg class="i"><use href="#film"/></svg><span data-i18n="sg3">Make a video of my products</span></a></li>
+      <li><a href="app.html?tool=ocr"><svg class="i"><use href="#scan-text"/></svg><span data-i18n="sg4">Read the text in an image</span></a></li>
+    </ul>
+    <a class="more" href="#discover"><span data-i18n="discover">Discover ClawdTrust</span><svg class="i sm"><use href="#chevron"/></svg></a>
+  </section>
+
+  <dialog class="login" id="loginDlg" aria-labelledby="loginT">
+    <div class="login-h"><b id="loginT" data-i18n="loginT">Sign in to ClawdTrust</b><button class="link" type="button" data-close-login aria-label="Close"><svg class="i"><use href="#close"/></svg></button></div>
+    <p class="muted" data-i18n="loginSub">Your wallet is your account: no email, no password.</p>
+    <div class="stack">
+      <button class="btn dark wide" data-login="phantom"><span class="lg lg-glyph lg-phantom inv"></span><span data-i18n="withPhantom">Continue with Phantom</span></button>
+      <button class="btn wide" data-login="solflare"><span class="lg lg-glyph lg-solflare"></span><span data-i18n="withSolflare">Continue with Solflare</span></button>
+      <button class="btn wide" data-login="metamask"><span class="lg lg-metamask"></span><span data-i18n="withMetamask">Continue with MetaMask</span></button>
+      <a class="btn wide" href="/api/auth/sso/start" id="ssoBtn" hidden><svg class="i"><use href="#lock"/></svg><span id="ssoName">SSO</span></a>
+      <a class="ghostlink" href="app.html"><span id="tryLink" data-i18n="tryFree">Try it free, no account</span><svg class="i sm"><use href="#arrow-right"/></svg></a>
+    </div>
+  </dialog>
+
+  <div id="discover"></div>
+  <!-- Ce que ClawdTrust sait faire -->
+  <section class="obx can" data-reveal>
+    <p class="obeye" data-i18n="canEye">What ClawdTrust can do</p>
+    <h2 class="obt" data-i18n="canTitle">Security checks, and videos too.</h2>
+    <figure class="cvid">
+      <video id="canVid" muted autoplay loop playsinline preload="metadata" poster="media/demo-poster.jpg" aria-label="ClawdTrust demo video"><source src="media/demo-en.mp4" type="video/mp4"></video>
+    </figure>
+  </section>
+  <!-- Les menaces -->
+  <section class="obx threats" data-reveal>
+    <p class="obeye red" data-i18n="thEye">Never underestimate them</p>
+    <h2 class="obt" data-words data-i18n="thTitle">Hackers don't knock. They walk in through one forgotten line.</h2>
+    <div class="skull-stage" aria-hidden="true">
+      <div class="sk-zoom"><div class="sk-img"></div><div class="sk-g sk-g1"></div><div class="sk-g sk-g2"></div><i class="sk-eye l"></i><i class="sk-eye r"></i></div>
+      <div class="sk-lines"></div><div class="sk-sweep"></div><div class="sk-vig"></div>
+      <div class="sk-alerts">
+        <p><i></i><span data-i18n="al1">Wallet drained in one signature</span></p>
+        <p><i></i><span data-i18n="al2">Customer database put up for sale</span></p>
+        <p><i></i><span data-i18n="al3">Files encrypted. Ransom demanded.</span></p>
+      </div>
+    </div>
+    <ul class="obli">
+      <li><i class="dot crit"></i><span data-i18n="sk1">A drainer hidden in a dependency empties every wallet that signs.</span></li>
+      <li><i class="dot crit"></i><span data-i18n="sk2">Ransomware locks your servers until you pay, and nothing guarantees you get them back.</span></li>
+      <li><i class="dot crit"></i><span data-i18n="sk3">A hacked site quietly serves malware or fake transactions to your own visitors.</span></li>
+    </ul>
+
+    <article class="thr">
+      <div class="thr-img a-hack" aria-hidden="true"><div class="ti"></div><div class="ti tg"></div><span class="thr-tag" data-i18n="tag1">Identity stolen</span></div>
+      <h3 data-i18n="th1">Hacking and identity theft</h3>
+      <ul class="obli">
+        <li><i class="dot high"></i><span data-i18n="th1a">Accounts taken over, customers impersonated, data resold.</span></li>
+        <li><i class="dot high"></i><span data-i18n="th1b">GDPR fines can reach 4% of worldwide annual turnover.</span></li>
+        <li><i class="dot high"></i><span data-i18n="th1c">Trust lost overnight, often for good.</span></li>
+      </ul>
+    </article>
+
+    <article class="thr">
+      <div class="thr-img a-code" aria-hidden="true"><div class="ti"></div><div class="lens"></div><div class="scanbar"></div><span class="thr-tag" data-i18n="tag2">Flaw found</span></div>
+      <h3 data-i18n="th2">A flaw in your code</h3>
+      <ul class="obli">
+        <li><i class="dot high"></i><span data-i18n="th2a">One unpatched flaw exposed the data of 147 million people at Equifax in 2017.</span></li>
+        <li><i class="dot high"></i><span data-i18n="th2b">An SQL injection is enough to read, change or erase your whole database.</span></li>
+        <li><i class="dot high"></i><span data-i18n="th2c">A key left in the code gets used, and billed, in your name.</span></li>
+      </ul>
+    </article>
+
+    <article class="thr">
+      <div class="thr-img a-q" aria-hidden="true"><div class="ti"></div><div class="qglow"></div><div class="qdust"></div><span class="thr-tag pq" data-i18n="tag3">Encryption at risk</span></div>
+      <h3 data-i18n="th3">The quantum computer</h3>
+      <ul class="obli">
+        <li><i class="dot pq"></i><span data-i18n="d1">Shor's algorithm breaks RSA and elliptic curves, the keys behind HTTPS, signatures and wallets.</span></li>
+        <li><i class="dot pq"></i><span data-i18n="d2">“Harvest now, decrypt later”: data stolen today will be read tomorrow.</span></li>
+        <li><i class="dot pq"></i><span data-i18n="d3">NIST published its first post-quantum standards in 2024. Migration starts now.</span></li>
+      </ul>
+    </article>
+
+    <div class="thr-cta glass">
+      <p data-i18n="thCta">ClawdTrust checks your code, APIs, sites and wallets before they do.</p>
+      <a class="btn dark wide" href="app.html"><span data-i18n="thBtn">Run a free security check</span></a>
+    </div>
+  </section>
+
+  <!-- La solution -->
+  <section class="obx" data-reveal>
+    <p class="obeye blue" data-i18n="solEye">The solution</p>
+    <h2 class="obt" data-words data-i18n="solTitle">ClawdTrust finds the exposure. And fixes it.</h2>
+    <div class="demo" id="demo">
+      <div class="demo-head"><span class="ring" id="ring"><b id="ringN">62</b></span><div><b data-i18n="demoHead" id="demoHead">3 issues to fix</b><small>api/payments.js</small></div></div>
+      <div class="find crit"><span class="tag" data-i18n="critical">Critical</span><b data-i18n="sqlTitle" data-type>User input reaches a SQL query</b><pre class="diff"><span class="m" data-type>- db.query("SELECT * FROM users WHERE id=" + req.query.id)</span><span class="p" data-type>+ db.query("SELECT * FROM users WHERE id=?", [req.query.id])</span></pre></div>
+      <div class="find high"><span class="tag" data-i18n="high">High</span><b data-i18n="keyTitle" data-type>Stripe secret key written in the code</b><pre class="diff"><span class="m" data-type>- const stripe = Stripe("sk_live_51H…")</span><span class="p" data-type>+ const stripe = Stripe(process.env.STRIPE_KEY)</span></pre></div>
+      <div class="find pq"><span class="tag" data-i18n="quantum">Quantum</span><b data-i18n="rsaTitle" data-type>RSA-2048 key exchange</b><pre class="diff"><span class="m" data-type>- crypto.generateKeyPairSync("rsa", { modulusLength: 2048 })</span><span class="p" data-type>+ ML-KEM-768 (NIST FIPS 203)</span></pre></div>
+      <span class="fixbtn" id="fixAll"><svg class="i sm"><use href="#check"/></svg><span data-i18n="oneClick">Fixed in one click</span></span>
+    </div>
+    <ul class="obli">
+      <li><i class="dot ok"></i><span data-i18n="s1">Secrets, injections, access control, payment logic, game cheats, smart contracts.</span></li>
+      <li><i class="dot ok"></i><span data-i18n="s2">Follows user data across files, all the way to dangerous functions.</span></li>
+      <li><i class="dot ok"></i><span data-i18n="s3">Vulnerable dependencies, risky licenses (GPL, AGPL…), SBOM export.</span></li>
+      <li><i class="dot ok"></i><span data-i18n="s4">Runs on our own engine. Your file is never kept.</span></li>
+    </ul>
+  </section>
+
+  <!-- Là où tu travailles -->
+  <section class="obx" data-reveal>
+    <p class="obeye" data-i18n="whereEye">Where you work</p>
+    <h2 class="obt" data-words data-i18n="whereTitle">In your editor, on every pull request.</h2>
+    <div class="grid">
+      <div class="tile glass"><svg class="i tic"><use href="#pull"/></svg><b>GitHub</b><small data-i18n="ghT">Comments on the exact lines, with the fix as a suggestion</small></div>
+      <div class="tile glass"><svg class="i tic"><use href="#merge"/></svg><b>GitLab</b><small data-i18n="glT">Security tab and merge request diff</small></div>
+      <div class="tile glass"><svg class="i tic"><use href="#commit"/></svg><b>Bitbucket</b><small data-i18n="bbT">Code Insights reports and annotations</small></div>
+      <a class="tile glass" href="downloads/clawdtrust.vsix" download><svg class="i tic"><use href="#editor"/></svg><b>VS Code</b><small data-i18n="vsT">Flaws underlined as you type · Ctrl+. to fix</small></a>
+    </div>
+  </section>
+
+  <!-- Équipes -->
+  <section class="obx" data-reveal>
+    <p class="obeye" data-i18n="teamEye">For teams</p>
+    <h2 class="obt" data-words data-i18n="teamTitle">Roles, history and a tamper-proof audit log.</h2>
+    <ul class="obli">
+      <li><i class="dot"></i><span data-i18n="t1">Owner, admin, member, viewer: everyone sees what they should.</span></li>
+      <li><i class="dot"></i><span data-i18n="t2">Every action is sealed in a hash chain: any edit is detected.</span></li>
+      <li><i class="dot"></i><span data-i18n="t3">Company SSO (Google Workspace, Microsoft Entra, Okta) or wallet sign-in.</span></li>
+    </ul>
+  </section>
+
+  <!-- Tarifs -->
+  <section class="obx" id="pricing" data-reveal>
+    <p class="obeye" data-i18n="priceEye">Pricing</p>
+    <h2 class="obt" data-words data-i18n="priceTitle">Start free. Go Pro when it matters.</h2>
+    <div class="plans">
+      <div class="plan glass">
+        <b data-i18n="free">Free</b><div class="price">$0</div>
+        <p class="trial" data-i18n="freeTrial">Just to try it, very limited.</p>
+        <ul><li data-i18n="f1">Weekly usage limit</li><li data-i18n="f2">Uploads up to 10 MB</li><li data-i18n="f3">Every detection and fix</li><li data-i18n="f4">Videos and seller tools: every style, 30 voice lines a day</li></ul>
+        <a class="btn wide" href="app.html" data-i18n="start">Start</a>
+      </div>
+      <div class="plan pro glass">
+        <b>Pro</b><div class="price">$6<small data-i18n="month">/month</small></div>
+        <p class="trial" data-i18n="proFor">For regular work.</p>
+        <ul><li data-i18n="p1">Weekly limit 33 times higher than Free</li><li data-i18n="p2">Uploads up to 100 MB</li><li data-i18n="p3">History, teams (5 seats), audit log</li><li data-i18n="p4">Deep mode: dependencies, licenses</li><li data-i18n="p5">GitHub connection: private repositories</li><li data-i18n="p6">Videos: 800 voice lines a day, PDFs up to 40 MB</li></ul>
+        <a class="btn dark wide" href="app.html#pro" data-i18n="goPro">Go Pro</a>
+      </div>
+      <div class="plan glass">
+        <b>Plus</b><div class="price">$10<small data-i18n="month">/month</small></div>
+        <p class="trial" data-i18n="plusFor">3× Pro usage.</p>
+        <ul><li data-i18n="x1">Everything in Pro</li><li data-i18n="x2">3 times more scans per week</li><li data-i18n="x3">3 times more voice lines per day</li></ul>
+        <a class="btn wide" href="app.html#pro-plus" data-i18n="goPlus">Choose Plus</a>
+      </div>
+      <div class="plan glass">
+        <b>Max</b><div class="price">$30<small data-i18n="month">/month</small></div>
+        <p class="trial" data-i18n="maxFor">10× Plus usage, for teams and agencies.</p>
+        <ul><li data-i18n="x1">Everything in Pro</li><li data-i18n="m2">30 times more scans per week than Pro</li><li data-i18n="m3">30 times more voice lines per day</li></ul>
+        <a class="btn wide" href="app.html#pro-max" data-i18n="goMax">Choose Max</a>
+      </div>
+    </div>
+    <div class="pay">
+      <span class="payi glass"><span class="lg lg-usdc"></span>USDC <small>Arc</small></span>
+      <span class="payi glass"><span class="lg lg-usdc"></span>USDC <small>Solana</small></span>
+      <span class="payi glass"><span class="lg lg-glyph lg-sol"></span>SOL</span>
+      <span class="payi glass clt"><span class="lg lg-clt"></span>CLT <small>−20%</small></span>
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <section class="obx faq" data-reveal>
+    <p class="obeye" data-i18n="faqEye">Questions</p>
+    <details><summary data-i18n="q1">Is my code kept?</summary><p data-i18n="a1">No. The file is analyzed, then forgotten. ClawdTrust only keeps what it learned from the work (masked patterns), never your code or your secrets.</p></details>
+    <details><summary data-i18n="q2">How does the weekly limit work?</summary><p data-i18n="a2">Each analysis uses part of your weekly allowance depending on its size. The week starts at your first analysis and resets 7 days later. Pro raises the limit a lot.</p></details>
+    <details><summary data-i18n="q3">Why pay in crypto?</summary><p data-i18n="a3">Payment is checked directly on the blockchain: nothing to trust in between. USDC on Arc or Solana, SOL, or CLT with 20% off.</p></details>
+    <details><summary data-i18n="q4">Does a clean report mean my project is safe?</summary><p data-i18n="a4">No tool can promise that. ClawdTrust catches a very wide range of known flaws; a human review is still recommended for critical systems.</p></details>
+  </section>
+
+  <section class="final">
+    <span class="lg lg-glyph lg-ct big"></span>
+    <h2 data-i18n="finalTitle">Catch the flaws first.</h2>
+    <a class="btn dark" href="app.html" data-i18n="open">Open app</a>
+  </section>
+</main>
+<footer class="foot"><nav class="flinks"><a href="downloads/clawdtrust.vsix" download data-i18n="vsDl">VS Code extension</a><a href="#pricing" data-i18n="priceEye">Pricing</a></nav><span class="fcopy">© 2026 ClawdTrust</span><div class="fctl"><button class="link" id="langBtn" aria-label="Language">FR</button><button class="link" id="themeBtn" aria-label="Theme"><svg class="i"><use href="#moon"/></svg></button></div></footer>
+
+<script type="module" src="landing.js"></script>
+</body>
+</html>

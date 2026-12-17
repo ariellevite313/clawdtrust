@@ -1,0 +1,44 @@
+# ClawdTrust pour GitLab, à ajouter dans .gitlab-ci.yml (ou via `include:`).
+# Les failles apparaissent dans l'onglet Sécurité et dans le diff des merge requests,
+# et un commentaire de synthèse est publié sur la merge request si CLAWDTRUST_GITLAB_TOKEN est défini
+# (Settings > CI/CD > Variables, jeton avec le droit « api », variable masquée).
+
+clawdtrust:
+  stage: test
+  image: node:22-alpine
+  variables:
+    CLAWDTRUST_SOURCE: "https://github.com/ClawdTrust/clawdtrust.git"
+    CLAWDTRUST_REF: "main"
+    CLAWDTRUST_ECHEC_SI: "high"   # crit, high, med, low ou jamais
+    GIT_DEPTH: "0"
+  before_script:
+    - apk add --no-cache git curl >/dev/null
+    - git clone --depth 1 --branch "$CLAWDTRUST_REF" "$CLAWDTRUST_SOURCE" /tmp/clawdtrust
+  script:
+    - |
+      OPTS=""
+      if [ -n "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME" ]; then
+        git fetch --no-tags origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME" || true
+        OPTS="--modifies-depuis origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+      fi
+      set +e
+      node /tmp/clawdtrust/cli.js . $OPTS --echec-si "$CLAWDTRUST_ECHEC_SI" \
+        --sorties gitlab=gl-sast-report.json,codequality=gl-code-quality-report.json,markdown=clawdtrust.md
+      CODE=$?
+      set -e
+      if [ -n "$CI_MERGE_REQUEST_IID" ] && [ -n "$CLAWDTRUST_GITLAB_TOKEN" ]; then
+        node -e 'process.stdout.write(JSON.stringify({body:require("fs").readFileSync("clawdtrust.md","utf8")}))' > note.json
+        curl -sS --fail -X POST -H "PRIVATE-TOKEN: $CLAWDTRUST_GITLAB_TOKEN" -H "Content-Type: application/json" \
+          --data @note.json "$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests/$CI_MERGE_REQUEST_IID/notes" >/dev/null \
+          || echo "Commentaire impossible : vérifier CLAWDTRUST_GITLAB_TOKEN."
+      fi
+      exit $CODE
+  artifacts:
+    when: always
+    reports:
+      sast: gl-sast-report.json
+      codequality: gl-code-quality-report.json
+    paths: [clawdtrust.md]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

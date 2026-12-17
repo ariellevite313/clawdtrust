@@ -1,0 +1,43 @@
+{
+  "rules": [
+    {
+      "id": "Rmx9xvcvzhj4",
+      "sev": "med",
+      "pattern": "genererJeton\\s*\\(",
+      "flags": "",
+      "title": "Appel à risque appris : genererJeton()",
+      "why": "L'Agent Coach a appris que « genererJeton( » apparaît dans des failles de type « auth » du corpus et jamais dans le code sain.",
+      "fix": "Vérifier que les données passées à cet appel sont contrôlées.",
+      "exemple": "if (req.body.user === 'admin' && req.body.password === 'Maintenance2024!') return res.json({ token: genererJeton('admin') });",
+      "categorie": "auth",
+      "approved": false,
+      "proposeLe": "2026-12-05T04:55:13.151Z"
+    },
+    {
+      "id": "Rmx9zrqcxkxh",
+      "sev": "med",
+      "pattern": "r\\.exec\\s*\\(",
+      "flags": "",
+      "title": "Appel à risque appris : r.exec()",
+      "why": "L'Agent Coach a appris que « r.exec( » apparaît dans des failles de type « cmd » du corpus et jamais dans le code sain.",
+      "fix": "Vérifier que les données passées à cet appel sont contrôlées.",
+      "exemple": "Process p = r.exec(\"ls -la \" + param);",
+      "categorie": "cmd",
+      "approved": false,
+      "proposeLe": "2026-12-05T05:48:23.217Z"
+    },
+    {
+      "id": "Rmx9zrqcxl2w",
+      "sev": "med",
+      "pattern": "st\\.execute\\s*\\(",
+      "flags": "",
+      "title": "Appel à risque appris : st.execute()",
+      "why": "L'Agent Coach a appris que « st.execute( » apparaît dans des failles de type « sql » du corpus et jamais dans le code sain.",
+      "fix": "Vérifier que les données passées à cet appel sont contrôlées.",
+      "exemple": "st.execute(sql);",
+      "categorie": "sql",
+      "approved": false,
+      "proposeLe": "2026-12-05T05:48:23.217Z"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<!doctype html><body><script type="module">
+import * as V1 from '../../../public/bgremove.js'; import * as V2 from '../../../public/bgremove.js';
+const W = 600, H = 600;
+function noise(g, x0, y0, w, h, amt) { const d = g.getImageData(x0, y0, w, h); for (let i = 0; i < d.data.length; i += 4) { const n = (Math.random() - .5) * amt; d.data[i] += n; d.data[i + 1] += n; d.data[i + 2] += n; } g.putImageData(d, x0, y0); }
+const scenes = {
+  'logo sur blanc': { bg: g => { g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); }, fg: g => { g.fillStyle = '#1b3fa0'; g.font = 'bold 150px sans-serif'; g.fillText('OBA', 60, 340); } },
+  'disque sur dégradé sombre': { bg: g => { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#1d3310'); gr.addColorStop(1, '#050803'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }, fg: g => { const gr = g.createRadialGradient(280, 260, 20, 300, 300, 200); gr.addColorStop(0, '#b8ffb0'); gr.addColorStop(1, '#1f8a3a'); g.fillStyle = gr; g.beginPath(); g.arc(300, 300, 200, 0, 7); g.fill(); } },
+  'produit sur gris vignetté': { bg: g => { const gr = g.createRadialGradient(300, 300, 50, 300, 300, 450); gr.addColorStop(0, '#f2f2f2'); gr.addColorStop(1, '#9a9a9a'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }, fg: g => { g.fillStyle = '#c0392b'; g.beginPath(); g.roundRect(170, 120, 260, 360, 40); g.fill(); g.fillStyle = '#fff'; g.font = 'bold 60px sans-serif'; g.fillText('SODA', 215, 320); } },
+  'sujet sombre sur fond sombre': { bg: g => { g.fillStyle = '#121212'; g.fillRect(0, 0, W, H); }, fg: g => { g.fillStyle = '#3a2a5a'; g.beginPath(); g.moveTo(300, 80); g.lineTo(520, 500); g.lineTo(80, 500); g.closePath(); g.fill(); } },
+  'photo bruitée sur fond uni': { bg: g => { g.fillStyle = '#e8eef5'; g.fillRect(0, 0, W, H); }, fg: g => { g.fillStyle = '#2d6cdf'; g.beginPath(); g.ellipse(300, 300, 220, 150, 0.4, 0, 7); g.fill(); } , noisy: true },
+};
+const res = {};
+for (const [name, sc] of Object.entries(scenes)) {
+  const fgC = document.createElement('canvas'); fgC.width = W; fgC.height = H; sc.fg(fgC.getContext('2d'));
+  const img = document.createElement('canvas'); img.width = W; img.height = H; const g = img.getContext('2d'); sc.bg(g); g.drawImage(fgC, 0, 0); if (sc.noisy) noise(g, 0, 0, W, H, 14);
+  const gt = fgC.getContext('2d').getImageData(0, 0, W, H).data;
+  res[name] = {};
+  for (const [vn, V] of [['v1', V1], ['v2', V2]]) {
+    const t0 = performance.now(); const r = V.cutout(V.prepare(img), { tol: 22, holes: true, quality: vn === 'v2' ? 'best' : 'fast' }); const ms = performance.now() - t0;
+    const o = r.canvas.getContext('2d').getImageData(0, 0, W, H).data;
+    let inter = 0, uni = 0, ae = 0, edgeN = 0, ce = 0, ceN = 0;
+    for (let p = 0; p < W * H; p++) {
+      const a = o[p * 4 + 3] / 255, t = gt[p * 4 + 3] / 255;
+      if (a > .5 && t > .5) inter++; if (a > .5 || t > .5) uni++;
+      if (t > 0.02 && t < 0.98 || Math.abs(a - t) > 0.5) { ae += Math.abs(a - t); edgeN++; }
+      if (t > 0.5 && a > 0.5 && t < 1) { ce += (Math.abs(o[p*4]-gt[p*4]) + Math.abs(o[p*4+1]-gt[p*4+1]) + Math.abs(o[p*4+2]-gt[p*4+2])) / 3; ceN++; }
+    }
+    res[name][vn] = { ms: Math.round(ms), IoU: +(inter / uni * 100).toFixed(2), bordErr: +(ae / Math.max(1, edgeN)).toFixed(3), halo: +(ce / Math.max(1, ceN)).toFixed(1) };
+  }
+}
+window.OUT = res;
+</script>

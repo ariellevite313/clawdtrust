@@ -1,0 +1,23 @@
+/* Visite guidée : un projecteur sur le bouton, une bulle qui explique */
+.tour{position:fixed;inset:0;z-index:120;display:none}
+.tour.on{display:block}
+.tspot{position:fixed;cursor:pointer;pointer-events:auto!important;box-shadow:0 0 0 9999px rgba(0,0,0,.62);border-radius:14px;outline:2px solid #fff;outline-offset:0;transition:left .28s ease,top .28s ease,width .28s ease,height .28s ease,border-radius .28s ease;}
+.tspot.none{left:50%!important;top:50%!important;width:0!important;height:0!important;outline:0}
+.tcard{position:fixed;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px 18px 14px;box-shadow:0 20px 60px rgba(0,0,0,.35);transition:left .28s ease,top .28s ease}
+.tcount{display:block;color:var(--mute);font:500 12px "Geist Mono",ui-monospace,monospace;margin-bottom:6px}
+.ttitle{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.ttext{margin:6px 0 14px;color:var(--mute);font-size:14.5px;line-height:1.5}
+.tbtns{display:flex;align-items:center;gap:8px}
+.tbtns span{flex:1}
+.tbtns .btn.sm{min-height:36px;padding:0 16px;font-size:14px}
+.tskip{border:0;background:none;color:var(--mute);font:500 14px Geist,system-ui,sans-serif;cursor:pointer;padding:6px 2px}
+@media (prefers-reduced-motion:reduce){.tspot,.tcard{transition:none}}
+.tsetup:empty{display:none}
+.tsetup{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px 14px;margin:0 0 16px}
+.tsetup span{font-size:13.5px;font-weight:600}
+.tseg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;justify-self:start}
+.tseg button{border:0;background:none;color:var(--mute);border-radius:999px;height:32px;padding:0 13px;font:600 13.5px Geist,system-ui,sans-serif;cursor:pointer}
+.tseg button.on{background:var(--ink);color:var(--bg)}
+.tspot:hover{outline-width:3px}
+.ttext.typing::after,.ttitle.typing::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:currentColor;animation:tblink .8s steps(1) infinite}
+@keyframes tblink{50%{opacity:0}}

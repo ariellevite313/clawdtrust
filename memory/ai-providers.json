@@ -1,0 +1,171 @@
+{
+ "source": "https://github.com/RitOnchain/awesome-free-ai-apis",
+ "license": "CC BY 4.0, @RitOnchain",
+ "note": "Copie de départ (42 fournisseurs). Le serveur la remplace par la liste complète à jour.",
+ "providers": [
+  {
+   "id": "agnes-ai",
+   "name": "agnes-ai"
+  },
+  {
+   "id": "ai-horde",
+   "name": "ai-horde"
+  },
+  {
+   "id": "aion-labs",
+   "name": "aion-labs"
+  },
+  {
+   "id": "cloudflare-workers-ai",
+   "name": "cloudflare-workers-ai"
+  },
+  {
+   "id": "cohere",
+   "name": "cohere"
+  },
+  {
+   "id": "freeinference",
+   "name": "freeinference"
+  },
+  {
+   "id": "google-ai-studio",
+   "name": "google-ai-studio"
+  },
+  {
+   "id": "groq",
+   "name": "groq"
+  },
+  {
+   "id": "iflytek-spark-lite",
+   "name": "iflytek-spark-lite"
+  },
+  {
+   "id": "kado",
+   "name": "kado"
+  },
+  {
+   "id": "kilo-ai-gateway",
+   "name": "kilo-ai-gateway"
+  },
+  {
+   "id": "llm-kiwi",
+   "name": "llm-kiwi"
+  },
+  {
+   "id": "mixlayer",
+   "name": "mixlayer"
+  },
+  {
+   "id": "modelscope",
+   "name": "modelscope"
+  },
+  {
+   "id": "nlp-cloud",
+   "name": "nlp-cloud"
+  },
+  {
+   "id": "nous-portal",
+   "name": "nous-portal"
+  },
+  {
+   "id": "nvidia-nim",
+   "name": "nvidia-nim"
+  },
+  {
+   "id": "opentyphoon",
+   "name": "opentyphoon"
+  },
+  {
+   "id": "ovh-ai-endpoints",
+   "name": "ovh-ai-endpoints"
+  },
+  {
+   "id": "plugsky",
+   "name": "plugsky"
+  },
+  {
+   "id": "pollinations-ai",
+   "name": "pollinations-ai"
+  },
+  {
+   "id": "routeway",
+   "name": "routeway"
+  },
+  {
+   "id": "sea-lion-api",
+   "name": "sea-lion-api"
+  },
+  {
+   "id": "sensenova",
+   "name": "sensenova"
+  },
+  {
+   "id": "siliconflow",
+   "name": "siliconflow"
+  },
+  {
+   "id": "z-ai",
+   "name": "z-ai"
+  },
+  {
+   "id": "zhipu-bigmodel",
+   "name": "zhipu-bigmodel"
+  },
+  {
+   "id": "aihubmix",
+   "name": "aihubmix"
+  },
+  {
+   "id": "amd-radeon-cloud",
+   "name": "amd-radeon-cloud"
+  },
+  {
+   "id": "axforge",
+   "name": "axforge"
+  },
+  {
+   "id": "bazaarlink",
+   "name": "bazaarlink"
+  },
+  {
+   "id": "bytez",
+   "name": "bytez"
+  },
+  {
+   "id": "cheapllm",
+   "name": "cheapllm"
+  },
+  {
+   "id": "gonka-broker",
+   "name": "gonka-broker"
+  },
+  {
+   "id": "hanzo-ai",
+   "name": "hanzo-ai"
+  },
+  {
+   "id": "ibm-watsonx-ai",
+   "name": "ibm-watsonx-ai"
+  },
+  {
+   "id": "inferbase",
+   "name": "inferbase"
+  },
+  {
+   "id": "inpherio",
+   "name": "inpherio"
+  },
+  {
+   "id": "kiosapi-id",
+   "name": "kiosapi-id"
+  },
+  {
+   "id": "llmtr",
+   "name": "llmtr"
+  },
+  {
+   "id": "meganova-ai",
+   "name": "meganova-ai"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+Cas : 98 (vulnérable + corrigé)
+Failles trouvées : 69/98 (70.4 %)   ratées : 29
+Fausses alertes  : 18/98 (18.4 %)
+Score (trouvées − fausses) : 52.0   F1 : 74.6

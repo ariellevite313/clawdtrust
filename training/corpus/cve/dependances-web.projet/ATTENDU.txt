@@ -1,0 +1,5 @@
+ATTENDU: XSS via res.redirect
+ATTENDU: ReDoS du routeur Express
+ATTENDU: fuite du jeton XSRF axios
+ATTENDU: jsonwebtoken < 9
+ATTENDU: pollution de prototype minimist

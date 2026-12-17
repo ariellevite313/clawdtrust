@@ -1,0 +1,26 @@
+// Test du SSO (OpenID Connect) : faux fournisseur local, jeton valide et jetons piégés.  node tools/test-sso.js
+import http from 'node:http'; import crypto from 'node:crypto';
+const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
+const jwk = { ...publicKey.export({ format: 'jwk' }), kid: 'k1', alg: 'RS256', use: 'sig' };
+const srv = http.createServer((req, res) => { const iss = `http://127.0.0.1:${srv.address().port}`;
+  res.setHeader('content-type', 'application/json');
+  res.end(JSON.stringify(req.url.includes('openid-configuration') ? { issuer: iss, authorization_endpoint: iss + '/auth', token_endpoint: iss + '/token', jwks_uri: iss + '/jwks' } : { keys: [jwk] })); }).listen(0);
+await new Promise(r => srv.once('listening', r));
+const iss = `http://127.0.0.1:${srv.address().port}`;
+Object.assign(process.env, { OIDC_ISSUER: iss, OIDC_CLIENT_ID: 'clawd', OIDC_CLIENT_SECRET: 's', PUBLIC_URL: 'https://ct.example', DATA_DIR: (await import('node:os')).tmpdir() + '/ct-sso' });
+const { verifyIdToken, ssoStart } = await import('../lib/sso.js');
+const b = o => Buffer.from(JSON.stringify(o)).toString('base64url');
+const tok = (claims, head = { alg: 'RS256', kid: 'k1' }) => { const d = `${b(head)}.${b(claims)}`; return `${d}.${crypto.sign('sha256', Buffer.from(d), privateKey).toString('base64url')}`; };
+const now = Math.floor(Date.now() / 1000), good = { iss, aud: 'clawd', sub: 'u1', email: 'a@acme.com', exp: now + 300, iat: now, nonce: 'n1' };
+const t = async (name, jwt, nonce = 'n1', expect = true) => { try { await verifyIdToken(jwt, nonce); console.log(expect ? '  ✓' : '  ✗', name); } catch (e) { console.log(expect ? '  ✗' : '  ✓', name, '→', e.message); } };
+await t('jeton valide accepté', tok(good));
+await t('audience différente', tok({ ...good, aud: 'autre' }), 'n1', false);
+await t('expiré', tok({ ...good, exp: now - 600 }), 'n1', false);
+await t('nonce rejoué', tok(good), 'n2', false);
+await t('émetteur différent', tok({ ...good, iss: 'https://evil' }), 'n1', false);
+await t('alg none', `${b({ alg: 'none', kid: 'k1' })}.${b(good)}.`, 'n1', false);
+await t('signature modifiée', (x => { const i = x.length - 40; return x.slice(0, i) + (x[i] === 'A' ? 'B' : 'A') + x.slice(i + 1); })(tok(good)), 'n1', false);
+await t('HS256 avec la clé publique (confusion d\'algorithme)', (() => { const d = `${b({ alg: 'HS256', kid: 'k1' })}.${b(good)}`; return `${d}.${crypto.createHmac('sha256', publicKey.export({ format: 'pem', type: 'spki' })).update(d).digest('base64url')}`; })(), 'n1', false);
+const st = await ssoStart(); const u = new URL(st.url);
+console.log(u.searchParams.get('code_challenge_method') === 'S256' && u.searchParams.get('redirect_uri') === 'https://ct.example/api/auth/sso/callback' && /HttpOnly; Secure/.test(st.cookie) ? '  ✓ démarrage : PKCE S256, bonne adresse de retour, cookie d\'état sécurisé' : '  ✗ démarrage');
+srv.close();

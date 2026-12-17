@@ -1,0 +1,40 @@
+# Déploiement « en un clic » sur Render : New > Blueprint > choisir ce dépôt GitHub.
+# Le vrai ClawdTrust (comptes, paiements, GitHub, MCP), avec un disque qui garde les données.
+services:
+  - type: web
+    name: clawdtrust
+    runtime: docker
+    plan: starter            # 7 $ par mois : le plan gratuit s'endort et perd les données
+    region: frankfurt
+    healthCheckPath: /api/health
+    disk:
+      name: donnees
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: CLAWDTRUST_SALT
+        generateValue: true
+      - key: TRUST_PROXY
+        value: "1"
+      - key: NEW_ACCOUNTS_PER_IP
+        value: "3"
+      - key: PRICE_PRO
+        value: "6"
+      - key: PRICE_PLUS
+        value: "10"
+      - key: PRICE_MAX
+        value: "30"
+      - key: PUBLIC_URL          # https://clawdtrust.si
+        sync: false
+      - key: TREASURY_SOLANA     # adresse qui reçoit les paiements (jamais de clé privée)
+        sync: false
+      - key: ADMIN_WALLETS       # portefeuille administrateur du site (adresse publique)
+        sync: false
+      - key: TREASURY_ARC
+        sync: false
+      - key: SOLANA_RPC
+        sync: false
+      - key: ALERT_WEBHOOK
+        sync: false

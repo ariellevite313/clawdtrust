@@ -1,0 +1,25 @@
+{
+  "name": "clawdtrust",
+  "version": "1.0.0",
+  "description": "ClawdTrust : scanner de sécurité pour le code, les API et les sites web",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js",
+    "bench": "node tools/bench.js",
+    "scan": "node cli.js .",
+    "benchmark": "node tools/owasp-benchmark.js",
+    "train": "node train.js",
+    "test:comptes": "node tools/test-accounts.js",
+    "test:sso": "node tools/test-sso.js",
+    "test:tout": "node test.js && node tools/test-accounts.js && node tools/test-sso.js",
+    "vsix": "node tools/build-vsix.js"
+  },
+  "bin": {
+    "clawdtrust": "cli.js"
+  }
+}

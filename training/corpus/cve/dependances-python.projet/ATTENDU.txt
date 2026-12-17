@@ -1,0 +1,3 @@
+ATTENDU: PyYAML RCE
+ATTENDU: fuite d'identifiants de proxy
+ATTENDU: désérialisation

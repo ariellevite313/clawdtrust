@@ -1,0 +1,13 @@
+# Jamais dans l'image : données des comptes, secrets, dépendances locales
+data
+.env
+.env.*
+!.env.example
+.git
+node_modules
+vscode-extension/node_modules
+*.log
+
+# Modèle d images : téléchargé à part, monté en volume
+models/*
+!models/.gitkeep

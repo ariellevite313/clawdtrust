@@ -1,0 +1,5 @@
+import { construireExport37 } from './service';
+router.get('/rapport', requireAuth, async (req, res) => {
+  const choix = req.params.ref;
+  res.json(await construireExport37(choix));
+});

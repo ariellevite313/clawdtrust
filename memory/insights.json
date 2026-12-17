@@ -1,0 +1,702 @@
+{
+  "secret": [
+    {
+      "indice": "stripe_secret",
+      "poids": 10.97
+    },
+    {
+      "indice": "const → stripe_secret",
+      "poids": 10.97
+    },
+    {
+      "indice": "const → stripe_secret~=",
+      "poids": 10.97
+    },
+    {
+      "indice": "url → \"",
+      "poids": 10.68
+    },
+    {
+      "indice": "postgres",
+      "poids": 10.68
+    },
+    {
+      "indice": "url → \"~postgres",
+      "poids": 10.68
+    },
+    {
+      "indice": "url → \"~postgres~/",
+      "poids": 10.68
+    },
+    {
+      "indice": "url → \"~postgres~/~/",
+      "poids": 10.68
+    },
+    {
+      "indice": "url → \"~postgres~/~/~admin",
+      "poids": 10.68
+    },
+    {
+      "indice": "pr0d",
+      "poids": 10.68
+    },
+    {
+      "indice": "url → \"~postgres~/~/~admin~pr0d",
+      "poids": 10.68
+    },
+    {
+      "indice": "url → \"~postgres~/~/~admin~pr0d~-",
+      "poids": 10.68
+    }
+  ],
+  "memoire": [
+    {
+      "indice": "strcpy",
+      "poids": 11.53
+    },
+    {
+      "indice": "strcpy → (",
+      "poids": 11.53
+    },
+    {
+      "indice": "printf",
+      "poids": 11.53
+    },
+    {
+      "indice": "printf → (",
+      "poids": 11.53
+    },
+    {
+      "indice": "printf → (~packet",
+      "poids": 11.53
+    },
+    {
+      "indice": "printf → (~packet~)",
+      "poids": 11.53
+    },
+    {
+      "indice": "printf → (~packet~)~;",
+      "poids": 11.53
+    },
+    {
+      "indice": "packet",
+      "poids": 11.39
+    },
+    {
+      "indice": "strcpy → (~name",
+      "poids": 11.24
+    },
+    {
+      "indice": "strcpy → (~name~,",
+      "poids": 11.24
+    },
+    {
+      "indice": "strcpy → (~name~,~packet",
+      "poids": 11.24
+    },
+    {
+      "indice": "strcpy → (~name~,~packet~)",
+      "poids": 11.24
+    }
+  ],
+  "auth": [
+    {
+      "indice": "findbyid",
+      "poids": 9.61
+    },
+    {
+      "indice": "const → order~=~await~order~.~findbyid",
+      "poids": 9.61
+    },
+    {
+      "indice": "const → order~=~await~order~.~findbyid~(",
+      "poids": 9.61
+    },
+    {
+      "indice": "const → order~=~await~order~.~findbyid~(~req",
+      "poids": 9.61
+    },
+    {
+      "indice": "const → order~=~await~order~.~findbyid~(~req~.",
+      "poids": 9.61
+    },
+    {
+      "indice": "const → order~=~await~order~.~findbyid~(~req~.~params",
+      "poids": 9.61
+    },
+    {
+      "indice": "const → order~=~await~order~.~findbyid~(~req~.~params~.",
+      "poids": 9.61
+    },
+    {
+      "indice": "const → order~=~await~order~.~findbyid~(~req~.~params~.~id",
+      "poids": 9.61
+    },
+    {
+      "indice": "const → order~=~await~order~.~findbyid~(~req~.~params~.~id~)",
+      "poids": 9.61
+    },
+    {
+      "indice": "const → order~=~await~order~.~findbyid~(~req~.~params~.~id~)~;",
+      "poids": 9.61
+    },
+    {
+      "indice": "await → user~.~findbyidandupdate~(~req~.~user~.~id~,~req",
+      "poids": 8.92
+    },
+    {
+      "indice": "await → user~.~findbyidandupdate~(~req~.~user~.~id~,~req~.",
+      "poids": 8.92
+    }
+  ],
+  "jeu-confiance-client": [
+    {
+      "indice": "gold → +=~montant",
+      "poids": 9.73
+    },
+    {
+      "indice": "cible → .~humanoid~takedamage~(~degats",
+      "poids": 9.73
+    },
+    {
+      "indice": "cible → .~humanoid~takedamage~(~degats~)",
+      "poids": 9.73
+    },
+    {
+      "indice": "stats → .~coins~.~value~=~stats~.~coins~.~value~-~prix",
+      "poids": 9.73
+    },
+    {
+      "indice": "[ → command~(",
+      "poids": 9.73
+    },
+    {
+      "indice": "requiresauthority",
+      "poids": 9.73
+    },
+    {
+      "indice": "[ → command~(~requiresauthority",
+      "poids": 9.73
+    },
+    {
+      "indice": "[ → command~(~requiresauthority~=",
+      "poids": 9.73
+    },
+    {
+      "indice": "[ → command~(~requiresauthority~=~false",
+      "poids": 9.73
+    },
+    {
+      "indice": "[ → command~(~requiresauthority~=~false~)",
+      "poids": 9.73
+    },
+    {
+      "indice": "[ → command~(~requiresauthority~=~false~)~]",
+      "poids": 9.73
+    },
+    {
+      "indice": "coins → +=",
+      "poids": 9.73
+    }
+  ],
+  "logique": [
+    {
+      "indice": "const → total",
+      "poids": 10.03
+    },
+    {
+      "indice": "const → total~=",
+      "poids": 10.03
+    },
+    {
+      "indice": "const → total~=~req",
+      "poids": 10.03
+    },
+    {
+      "indice": "const → total~=~req~.",
+      "poids": 10.03
+    },
+    {
+      "indice": "const → total~=~req~.~body",
+      "poids": 10.03
+    },
+    {
+      "indice": "const → total~=~req~.~body~.",
+      "poids": 10.03
+    },
+    {
+      "indice": "const → total~=~req~.~body~.~total",
+      "poids": 10.03
+    },
+    {
+      "indice": "const → total~=~req~.~body~.~total~;",
+      "poids": 10.03
+    },
+    {
+      "indice": "const → motif",
+      "poids": 9.62
+    },
+    {
+      "indice": "const → motif~=",
+      "poids": 9.62
+    },
+    {
+      "indice": "const → motif~=~new",
+      "poids": 9.62
+    },
+    {
+      "indice": "const → motif~=~new~regexp",
+      "poids": 9.62
+    }
+  ],
+  "deser": [
+    {
+      "indice": "objet → =~pickle",
+      "poids": 10.5
+    },
+    {
+      "indice": "objet → =~pickle~.",
+      "poids": 10.5
+    },
+    {
+      "indice": "objet → =~pickle~.~loads",
+      "poids": 10.5
+    },
+    {
+      "indice": "objet → =~pickle~.~loads~(",
+      "poids": 10.5
+    },
+    {
+      "indice": "objet → =~pickle~.~loads~(~request",
+      "poids": 9.58
+    },
+    {
+      "indice": "objet → =~pickle~.~loads~(~request~.",
+      "poids": 9.58
+    },
+    {
+      "indice": "objet → =~pickle~.~loads~(~request~.~args",
+      "poids": 9.58
+    },
+    {
+      "indice": "objet → =~pickle~.~loads~(~request~.~args~.",
+      "poids": 9.58
+    },
+    {
+      "indice": "objet → =~pickle~.~loads~(~request~.~args~.~get",
+      "poids": 9.58
+    },
+    {
+      "indice": "objet → =~pickle~.~loads~(~request~.~args~.~get~(",
+      "poids": 9.58
+    },
+    {
+      "indice": "objet → =~pickle~.~loads~(~requete79",
+      "poids": 9.58
+    },
+    {
+      "indice": "objet → =~pickle~.~loads~(~requete79~)",
+      "poids": 9.58
+    }
+  ],
+  "cmd": [
+    {
+      "indice": "exec → (~`",
+      "poids": 9.45
+    },
+    {
+      "indice": "exec → (~`~ping",
+      "poids": 9.05
+    },
+    {
+      "indice": "exec → (~`~ping~-",
+      "poids": 9.05
+    },
+    {
+      "indice": "exec → (~`~ping~-~c",
+      "poids": 9.05
+    },
+    {
+      "indice": "exec → (~`~ping~-~c~NUM",
+      "poids": 9.05
+    },
+    {
+      "indice": "exec → (~`~ping~-~c~NUM~$",
+      "poids": 9.05
+    },
+    {
+      "indice": "exec → (~`~ping~-~c~NUM~$~{",
+      "poids": 9.05
+    },
+    {
+      "indice": "resultat → =~eval",
+      "poids": 9.05
+    },
+    {
+      "indice": "resultat → =~eval~(",
+      "poids": 9.05
+    },
+    {
+      "indice": "exec → .~command~(~\"~sh",
+      "poids": 8.69
+    },
+    {
+      "indice": "exec → .~command~(~\"~sh~\"",
+      "poids": 8.69
+    },
+    {
+      "indice": "exec → .~command~(~\"~sh~\"~,",
+      "poids": 8.69
+    }
+  ],
+  "sql": [
+    {
+      "indice": "const → rows~=~await~db~.~query~(~\"",
+      "poids": 9.05
+    },
+    {
+      "indice": "const → rows~=~await~db~.~query~(~\"~select",
+      "poids": 9.05
+    },
+    {
+      "indice": "const → rows~=~await~db~.~query~(~\"~select~*",
+      "poids": 9.05
+    },
+    {
+      "indice": "const → rows~=~await~db~.~query~(~\"~select~*~from",
+      "poids": 9.05
+    },
+    {
+      "indice": "$res",
+      "poids": 9.05
+    },
+    {
+      "indice": "$res → =",
+      "poids": 9.05
+    },
+    {
+      "indice": "mysqli_query",
+      "poids": 9.05
+    },
+    {
+      "indice": "$res → =~mysqli_query",
+      "poids": 9.05
+    },
+    {
+      "indice": "$res → =~mysqli_query~(",
+      "poids": 9.05
+    },
+    {
+      "indice": "$res → =~mysqli_query~(~$db",
+      "poids": 9.05
+    },
+    {
+      "indice": "$res → =~mysqli_query~(~$db~,",
+      "poids": 9.05
+    },
+    {
+      "indice": "$res → =~mysqli_query~(~$db~,~\"",
+      "poids": 9.05
+    }
+  ],
+  "path": [
+    {
+      "indice": "const → contenu~=~fs~.~readfilesync~(~'",
+      "poids": 9.08
+    },
+    {
+      "indice": "const → contenu~=~fs~.~readfilesync~(~'~/",
+      "poids": 9.08
+    },
+    {
+      "indice": "const → contenu~=~fs~.~readfilesync~(~'~/~srv",
+      "poids": 9.08
+    },
+    {
+      "indice": "const → contenu~=~fs~.~readfilesync~(~'~/~srv~/",
+      "poids": 9.08
+    },
+    {
+      "indice": "const → contenu~=~fs~.~readfilesync~(~'~/~srv~/~data",
+      "poids": 9.08
+    },
+    {
+      "indice": "const → contenu~=~fs~.~readfilesync~(~'~/~srv~/~data~/",
+      "poids": 9.08
+    },
+    {
+      "indice": "const → contenu~=~fs~.~readfilesync~(~'~/~srv~/~data~/~'",
+      "poids": 9.08
+    },
+    {
+      "indice": "const → contenu~=~fs~.~readfilesync~(~'~/~srv~/~data~/~'~+",
+      "poids": 9.08
+    },
+    {
+      "indice": "include → (~$_get",
+      "poids": 8.94
+    },
+    {
+      "indice": "include → (~$_get~[",
+      "poids": 8.94
+    },
+    {
+      "indice": "contenu → =~open~(~\"",
+      "poids": 8.94
+    },
+    {
+      "indice": "contenu → =~open~(~\"~/",
+      "poids": 8.94
+    }
+  ],
+  "config": [
+    {
+      "indice": "http → .",
+      "poids": 9.9
+    },
+    {
+      "indice": "csrf",
+      "poids": 9.9
+    },
+    {
+      "indice": "http → .~csrf",
+      "poids": 9.9
+    },
+    {
+      "indice": "http → .~csrf~(",
+      "poids": 9.9
+    },
+    {
+      "indice": "http → .~csrf~(~)",
+      "poids": 9.9
+    },
+    {
+      "indice": "http → .~csrf~(~)~.",
+      "poids": 9.9
+    },
+    {
+      "indice": "http → .~csrf~(~)~.~disable",
+      "poids": 9.9
+    },
+    {
+      "indice": "http → .~csrf~(~)~.~disable~(",
+      "poids": 9.9
+    },
+    {
+      "indice": "http → .~csrf~(~)~.~disable~(~)",
+      "poids": 9.9
+    },
+    {
+      "indice": "http → .~csrf~(~)~.~disable~(~)~;",
+      "poids": 9.9
+    },
+    {
+      "indice": "app → .~run",
+      "poids": 9.9
+    },
+    {
+      "indice": "app → .~run~(",
+      "poids": 9.9
+    }
+  ],
+  "ssrf": [
+    {
+      "indice": "const → page",
+      "poids": 9.97
+    },
+    {
+      "indice": "const → page~=",
+      "poids": 9.97
+    },
+    {
+      "indice": "const → page~=~await",
+      "poids": 9.97
+    },
+    {
+      "indice": "const → page~=~await~fetch",
+      "poids": 9.97
+    },
+    {
+      "indice": "const → page~=~await~fetch~(",
+      "poids": 9.97
+    },
+    {
+      "indice": "const → page~=~await~fetch~(~req",
+      "poids": 9.97
+    },
+    {
+      "indice": "const → page~=~await~fetch~(~req~.",
+      "poids": 9.97
+    },
+    {
+      "indice": "const → page~=~await~fetch~(~req~.~query",
+      "poids": 9.79
+    },
+    {
+      "indice": "const → page~=~await~fetch~(~req~.~query~.",
+      "poids": 9.79
+    },
+    {
+      "indice": "const → page~=~await~fetch~(~req~.~query~.~url",
+      "poids": 9.79
+    },
+    {
+      "indice": "const → page~=~await~fetch~(~req~.~query~.~url~)",
+      "poids": 9.79
+    },
+    {
+      "indice": "const → page~=~await~fetch~(~req~.~query~.~url~)~;",
+      "poids": 9.79
+    }
+  ],
+  "xss": [
+    {
+      "indice": "echo → '",
+      "poids": 9.99
+    },
+    {
+      "indice": "queryselector",
+      "poids": 9.77
+    },
+    {
+      "indice": "document → .~queryselector",
+      "poids": 9.77
+    },
+    {
+      "indice": "document → .~queryselector~(",
+      "poids": 9.77
+    },
+    {
+      "indice": "document → .~queryselector~(~'",
+      "poids": 9.77
+    },
+    {
+      "indice": "document → .~queryselector~(~'~bienvenue",
+      "poids": 9.77
+    },
+    {
+      "indice": "document → .~queryselector~(~'~bienvenue~'",
+      "poids": 9.77
+    },
+    {
+      "indice": "document → .~queryselector~(~'~bienvenue~'~)",
+      "poids": 9.77
+    },
+    {
+      "indice": "document → .~queryselector~(~'~bienvenue~'~)~.",
+      "poids": 9.77
+    },
+    {
+      "indice": "innerhtml",
+      "poids": 9.77
+    },
+    {
+      "indice": "document → .~queryselector~(~'~bienvenue~'~)~.~innerhtml",
+      "poids": 9.77
+    },
+    {
+      "indice": "document → .~queryselector~(~'~bienvenue~'~)~.~innerhtml~=",
+      "poids": 9.77
+    }
+  ],
+  "crypto": [
+    {
+      "indice": "des",
+      "poids": 10.18
+    },
+    {
+      "indice": "javax → .~crypto~.~cipher~c~=~javax~.~crypto~.~cipher~.~getinstance~(~\"~des",
+      "poids": 10.18
+    },
+    {
+      "indice": "javax → .~crypto~.~cipher~c~=~javax~.~crypto~.~cipher~.~getinstance~(~\"~des~/",
+      "poids": 10.18
+    },
+    {
+      "indice": "cbc",
+      "poids": 10.18
+    },
+    {
+      "indice": "javax → .~crypto~.~cipher~c~=~javax~.~crypto~.~cipher~.~getinstance~(~\"~des~/~cbc",
+      "poids": 10.18
+    },
+    {
+      "indice": "javax → .~crypto~.~cipher~c~=~javax~.~crypto~.~cipher~.~getinstance~(~\"~des~/~cbc~/",
+      "poids": 10.18
+    },
+    {
+      "indice": "pkcs5padding",
+      "poids": 10.18
+    },
+    {
+      "indice": "javax → .~crypto~.~cipher~c~=~javax~.~crypto~.~cipher~.~getinstance~(~\"~des~/~cbc~/~pkcs5padding",
+      "poids": 10.18
+    },
+    {
+      "indice": "javax → .~crypto~.~cipher~c~=~javax~.~crypto~.~cipher~.~getinstance~(~\"~des~/~cbc~/~pkcs5padding~\"",
+      "poids": 10.18
+    },
+    {
+      "indice": "javax → .~crypto~.~cipher~c~=~javax~.~crypto~.~cipher~.~getinstance~(~\"~des~/~cbc~/~pkcs5padding~\"~)",
+      "poids": 10.18
+    },
+    {
+      "indice": "javax → .~crypto~.~cipher~c~=~javax~.~crypto~.~cipher~.~getinstance~(~\"~des~/~cbc~/~pkcs5padding~\"~)~;",
+      "poids": 10.18
+    },
+    {
+      "indice": "double → valeur",
+      "poids": 10.18
+    }
+  ],
+  "redirect": [
+    {
+      "indice": "router → .~get~(~'~/~login",
+      "poids": 10.69
+    },
+    {
+      "indice": "router → .~get~(~'~/~login~/",
+      "poids": 10.69
+    },
+    {
+      "indice": "router → .~get~(~'~/~login~/~done",
+      "poids": 10.69
+    },
+    {
+      "indice": "router → .~get~(~'~/~login~/~done~'",
+      "poids": 10.69
+    },
+    {
+      "indice": "router → .~get~(~'~/~login~/~done~'~,",
+      "poids": 10.69
+    },
+    {
+      "indice": "router → .~get~(~'~/~login~/~done~'~,~(",
+      "poids": 10.69
+    },
+    {
+      "indice": "router → .~get~(~'~/~login~/~done~'~,~(~req",
+      "poids": 10.69
+    },
+    {
+      "indice": "router → .~get~(~'~/~login~/~done~'~,~(~req~,",
+      "poids": 10.69
+    },
+    {
+      "indice": "router → .~get~(~'~/~login~/~done~'~,~(~req~,~res",
+      "poids": 10.69
+    },
+    {
+      "indice": "router → .~get~(~'~/~login~/~done~'~,~(~req~,~res~)",
+      "poids": 10.69
+    },
+    {
+      "indice": "router → .~get~(~'~/~login~/~done~'~,~(~req~,~res~)~=>",
+      "poids": 10.69
+    },
+    {
+      "indice": "router → .~get~(~'~/~login~/~done~'~,~(~req~,~res~)~=>~res",
+      "poids": 10.69
+    }
+  ]
+}

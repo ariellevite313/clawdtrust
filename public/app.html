@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
+<title>ClawdTrust</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="logo.png">
+<link rel="preload" href="fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="wallet.js">
+<link rel="modulepreload" href="fx.js">
+<link rel="modulepreload" href="chat.js">
+<link rel="modulepreload" href="typewriter.js">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="tour.css">
+</head>
+<body class="app">
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" width="0" height="0">
+
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h11"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.4"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="M7.5 10l4.5 4.5 4.5-4.5"/></symbol>
+<symbol id="arrow-up" viewBox="0 0 24 24"><path d="M12 18.5V6M6.8 11.2L12 6l5.2 5.2"/></symbol>
+<symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5.5 12h12.5M13 7l5 5-5 5"/></symbol>
+<symbol id="eye-off" viewBox="0 0 24 24"><path class="f" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM9.5 12a2.5 2.5 0 0 0 4.3 1.8M4 4l16 16"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path class="f" d="M7 3.5h6.5l4.5 4.5v11a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M7 3.5h6.5l4.5 4.5v11a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5zM13.5 3.5V8H18M9 13h6M9 16.5h4"/></symbol>
+<symbol id="attach" viewBox="0 0 24 24"><path d="M19 11.5l-6.8 6.8a4.2 4.2 0 0 1-6-6l7.4-7.4a2.8 2.8 0 0 1 4 4L10.3 16.2a1.4 1.4 0 0 1-2-2L15 7.5"/></symbol>
+<symbol id="branch" viewBox="0 0 24 24"><circle cx="7" cy="5.5" r="2"/><circle cx="7" cy="18.5" r="2"/><circle cx="17" cy="8.5" r="2"/><path d="M7 7.5v9M17 10.5c0 3.5-4.5 3.2-9.2 6.4"/></symbol>
+<symbol id="pull" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/><path d="M6.5 7.5v9M17.5 16.5V9.5a3 3 0 0 0-3-3H11M13 4.5l-2 2 2 2"/></symbol>
+<symbol id="merge" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="12" r="2"/><path d="M6.5 7.5v9M6.5 7.5c0 3.2 3 4.5 9 4.5"/></symbol>
+<symbol id="commit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M3.5 12h5.3M15.2 12h5.3"/></symbol>
+<symbol id="editor" viewBox="0 0 24 24"><rect class="f" x="3" y="4.5" width="18" height="15" rx="3"/><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M10 10l-2.5 2.5L10 15M14 10l2.5 2.5L14 15"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle class="f" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5s1.1-6.1 3.5-8.5z"/></symbol>
+<symbol id="braces" viewBox="0 0 24 24"><path d="M9 4.5c-2 0-2.5 1-2.5 2.5v2.5c0 1.3-.8 2.5-2 2.5 1.2 0 2 1.2 2 2.5V17c0 1.5.5 2.5 2.5 2.5M15 4.5c2 0 2.5 1 2.5 2.5v2.5c0 1.3.8 2.5 2 2.5-1.2 0-2 1.2-2 2.5V17c0 1.5-.5 2.5-2.5 2.5"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><rect class="f" x="3" y="6" width="18" height="13" rx="3"/><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16.5 12.5h1M6.5 6l9.5-2.4a1.5 1.5 0 0 1 1.8 1.4V6"/></symbol>
+<symbol id="pipeline" viewBox="0 0 24 24"><circle class="f" cx="6" cy="6" r="2.6"/><circle cx="6" cy="6" r="2.6"/><circle class="f" cx="18" cy="18" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M6 8.6V12a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path class="f" d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19zM10 20.5v-5h4v5"/></symbol>
+<symbol id="seal" viewBox="0 0 24 24"><path class="f" d="M12 3.5l8 6-8 11-8-11z"/><path d="M12 3.5l8 6-8 11-8-11zM4 9.5h16M9 9.5l3 11 3-11M8.5 3.9 9 9.5M15.5 3.9 15 9.5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 4.5v10M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+<symbol id="diff" viewBox="0 0 24 24"><path d="M12 4.5v7M8.5 8h7M8.5 16.5h7M5 20h14"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect class="f" x="4.5" y="10.5" width="15" height="10" rx="3"/><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6"/><path d="M12 3.5v1.8M12 18.7v1.8M3.5 12h1.8M18.7 12h1.8M6 6l1.3 1.3M16.7 16.7L18 18M6 18l1.3-1.3M16.7 7.3L18 6"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M19.5 14.2A7.5 7.5 0 0 1 9.8 4.5a7.5 7.5 0 1 0 9.7 9.7z"/></symbol>
+<symbol id="logout" viewBox="0 0 24 24"><path d="M14 4.5H7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h7M10.5 12h9M16.5 8.5L20 12l-3.5 3.5"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path class="f" d="M10.3 4.6a2 2 0 0 1 3.4 0l7 12A2 2 0 0 1 19 19.5H5a2 2 0 0 1-1.7-2.9z"/><path d="M10.3 4.6a2 2 0 0 1 3.4 0l7 12A2 2 0 0 1 19 19.5H5a2 2 0 0 1-1.7-2.9zM12 9.5v4M12 16.5h.01"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><circle class="f" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.3 2.3 4.7-4.9"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle class="f" cx="9" cy="8.5" r="3.3"/><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5c.6-3.2 3-5 6-5s5.4 1.8 6 5M15.5 5.5a3.2 3.2 0 0 1 0 6.2M17.5 14.6c1.8.6 3 2.3 3.5 4.9"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle class="f" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+
+<symbol id="rings" viewBox="0 0 24 24"><path class="f" d="M4 16a8 8 0 0 1 16 0z"/><path d="M4 16a8 8 0 0 1 16 0M12 16l3.5-4.5M3 16h18"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><rect class="f" x="4" y="13" width="4" height="7" rx="1.4"/><rect x="4" y="13" width="4" height="7" rx="1.4"/><rect class="f" x="10" y="8.5" width="4" height="11.5" rx="1.4"/><rect x="10" y="8.5" width="4" height="11.5" rx="1.4"/><rect class="f" x="16" y="4" width="4" height="16" rx="1.4"/><rect x="16" y="4" width="4" height="16" rx="1.4"/></symbol>
+<symbol id="radar" viewBox="0 0 24 24"><circle class="f" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="8.5"/><path class="f" d="M15.5 8.5l-2 5-5 2 2-5z"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+<symbol id="scan-text" viewBox="0 0 24 24"><path d="M4 8V6.5A2.5 2.5 0 0 1 6.5 4H8M16 4h1.5A2.5 2.5 0 0 1 20 6.5V8M20 16v1.5a2.5 2.5 0 0 1-2.5 2.5H16M8 20H6.5A2.5 2.5 0 0 1 4 17.5V16"/><rect class="f" x="7.5" y="8" width="9" height="8" rx="1.5"/><path d="M9.5 10.5h5M9.5 13.5h3"/></symbol>
+<symbol id="film" viewBox="0 0 24 24"><rect class="f" x="3" y="5" width="18" height="14" rx="3"/><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/></symbol>
+<symbol id="cutout" viewBox="0 0 24 24"><path d="M4 8V6.5A2.5 2.5 0 0 1 6.5 4H8M16 4h1.5A2.5 2.5 0 0 1 20 6.5V8M20 16v1.5a2.5 2.5 0 0 1-2.5 2.5H16M8 20H6.5A2.5 2.5 0 0 1 4 17.5V16"/><circle class="f" cx="12" cy="10" r="2.8"/><circle cx="12" cy="10" r="2.8"/><path d="M7.5 17.5c.7-2.2 2.3-3.3 4.5-3.3s3.8 1.1 4.5 3.3"/></symbol>
+<symbol id="image" viewBox="0 0 24 24"><rect class="f" x="3.5" y="4.5" width="17" height="15" rx="3"/><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 2.5-2 5 4"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle class="f" cx="15" cy="7" r="2.6"/><circle cx="15" cy="7" r="2.6"/><circle class="f" cx="9" cy="17" r="2.6"/><circle cx="9" cy="17" r="2.6"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle class="f" cx="12" cy="8.5" r="3.6"/><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol>
+<symbol id="card" viewBox="0 0 24 24"><rect class="f" x="3" y="5.5" width="18" height="13" rx="3"/><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/></symbol>
+<symbol id="plug" viewBox="0 0 24 24"><rect class="f" x="5" y="8" width="14" height="8" rx="4"/><rect x="5" y="8" width="14" height="8" rx="4"/><path d="M9 8V4M15 8V4M12 16v4"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+</svg>
+<header class="bar">
+  <button class="icon-btn" id="menuBtn" aria-label="Menu"><svg class="i"><use href="#menu"/></svg></button>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="scan" aria-selected="true" data-t="tabScan">Analyze</button>
+    <button role="tab" data-tab="history" aria-selected="false" data-t="tabHistory">History</button>
+    <button role="tab" data-tab="team" aria-selected="false" data-t="tabTeam">Team</button>
+  </nav>
+  <button class="icon-btn" id="privBtn" aria-label="Private mode" aria-pressed="false"><svg class="i"><use href="#eye-off"/></svg></button>
+</header>
+
+<main>
+  <section id="tab-scan" class="tab">
+    <div class="empty" id="empty">
+      <span class="lg lg-glyph lg-ct watermark" aria-hidden="true"></span>
+      <h1 class="greet"><span class="lg lg-glyph lg-ct"></span><span data-t="greet">What should we check today?</span></h1>
+      <p class="privnote" id="privNote" hidden data-t="privNote">Private mode: this analysis won't be saved in your history.</p>
+    </div>
+    <div id="thread" class="thread" aria-live="polite"></div>
+  </section>
+  <section id="tab-history" class="tab page" hidden>
+    <h2 data-t="tabHistory">History</h2>
+    <div class="seg" id="histSeg"></div>
+    <div id="histList"></div>
+  </section>
+  <section id="tab-team" class="tab page" hidden>
+    <div id="teamView"></div>
+  </section>
+</main>
+
+<div class="dock" id="dock">
+  <div class="sugg" id="sugg"></div>
+  <form class="composer glass" id="composer" autocomplete="off">
+    <div class="attach" id="attach" hidden><svg class="i sm"><use href="#attach"/></svg><span id="attachName"></span><button type="button" id="attachX" aria-label="Remove"><svg class="i sm"><use href="#close"/></svg></button></div>
+    <textarea id="input" rows="1" data-tp="ph"></textarea>
+    <div class="crow">
+      <button type="button" class="icon-btn" id="plusBtn" aria-label="Add" aria-haspopup="menu"><svg class="i"><use href="#plus"/></svg></button>
+      <button type="button" class="modebtn glass" id="modeBtn" aria-haspopup="menu"><svg class="i" id="modeIcon"><use href="#rings"/></svg><span id="modeName">Auto</span><svg class="i sm chev"><use href="#chevron"/></svg></button>
+      <span class="kindchip" id="kindChip" hidden></span>
+      <span class="grow"></span>
+      <button type="submit" class="send btn dark" id="sendBtn" aria-label="Analyze"><svg class="i"><use href="#arrow-up"/></svg><span data-t="analyze">Analyze</span></button>
+    </div>
+    <input type="file" id="file" hidden>
+    <input type="file" id="imgFile" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden>
+  </form>
+</div>
+
+<!-- Menus -->
+<div class="menu glass" id="plusMenu" role="menu" hidden>
+  <button role="menuitem" data-pick="file"><svg class="i"><use href="#doc"/></svg><span data-t="mFile">Files (ZIP, APK, code)</span></button>
+  <button role="menuitem" data-pick="repo"><svg class="i"><use href="#branch"/></svg><span data-t="mRepo">GitHub link</span></button>
+  <button role="menuitem" data-gh id="ghMenu" hidden><span class="lg lg-glyph lg-github"></span><span data-t="ghRepos">My GitHub repositories</span></button>
+  <button role="menuitem" data-pick="site"><svg class="i"><use href="#globe"/></svg><span data-t="mSite">Website</span></button>
+  <button role="menuitem" data-pick="api"><svg class="i"><use href="#braces"/></svg><span data-t="mApi">API</span></button>
+  <button role="menuitem" data-tool="ocr"><svg class="i"><use href="#scan-text"/></svg><span data-t="mOcr">Image to text</span></button>
+  <button role="menuitem" data-tool="bg"><svg class="i"><use href="#cutout"/></svg><span data-t="mBg">Remove background</span></button>
+  <button role="menuitem" data-tool="video"><svg class="i"><use href="#film"/></svg><span data-t="mVid">Motion video</span></button>
+  <button role="menuitem" data-tool="imagine" class="off" aria-disabled="true" tabindex="-1"><svg class="i"><use href="#image"/></svg><span data-t="mImg">Create an image</span></button>
+  <button role="menuitem" data-pick="address"><svg class="i"><use href="#wallet"/></svg><span data-t="mAddr">Crypto address</span></button>
+  <hr>
+  <a role="menuitem" href="downloads/clawdtrust.vsix" download><svg class="i"><use href="#editor"/></svg><span data-t="mVs">VS Code extension</span></a>
+  <button role="menuitem" data-open="ciSheet"><svg class="i"><use href="#pipeline"/></svg><span data-t="mCi">CI integrations</span></button>
+</div>
+<div class="menu modes glass" id="modeMenu" role="menu" hidden></div>
+
+<!-- Menu latéral -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dhead"><a class="dbrand" href="index.html"><span class="lg lg-glyph lg-ct"></span><b>ClawdTrust</b></a><button class="icon-btn sm" id="sideToggle" aria-label="Close sidebar"><svg class="i"><use href="#menu"/></svg></button></div>
+  <div class="who" id="who"></div>
+  <div class="usage" id="usage"></div>
+  <nav class="dnav">
+    <button data-act="new"><svg class="i"><use href="#plus"/></svg><span data-t="newScan">New analysis</span></button>
+    <button data-act="github" id="ghItem" hidden><span class="lg lg-glyph lg-github"></span><span id="ghLabel" data-t="ghConnect">Connect GitHub</span></button>
+    <button data-act="pro" id="proItem"><svg class="i"><use href="#seal"/></svg><span data-t="pro">ClawdTrust Pro</span></button>
+    <a href="downloads/clawdtrust.vsix" download><svg class="i"><use href="#editor"/></svg><span data-t="mVs">VS Code extension</span></a>
+    <button data-open="ciSheet"><svg class="i"><use href="#pipeline"/></svg><span data-t="mCi">CI integrations</span></button>
+    <button data-act="settings"><svg class="i"><use href="#gear"/></svg><span data-t="settings">Settings</span></button>
+    <button data-act="tour"><svg class="i"><use href="#radar"/></svg><span data-t="tour">Guided tour</span></button>
+    <a href="index.html"><svg class="i"><use href="#home"/></svg><span data-t="home">Home</span></a>
+  </nav>
+  <div class="recents" id="recents" hidden><p class="rl" data-t="recents">Recents</p><div id="recentList"></div></div>
+  <div class="dset">
+    <div class="segrow"><span data-t="language">Language</span><div class="seg small" id="langSeg"><button data-v="fr">FR</button><button data-v="en">EN</button></div></div>
+    <div class="segrow"><span data-t="theme">Theme</span><div class="seg small" id="themeSeg"><button data-v="system" data-t="auto">Auto</button><button data-v="light" data-t="light">Light</button><button data-v="dark" data-t="dark">Dark</button></div></div>
+  </div>
+  <div class="dfoot" id="dfoot"></div>
+</aside>
+
+<!-- Fenêtres -->
+<div class="sheet" id="walletSheet"><div class="sheet-card">
+  <h3 data-t="signIn">Sign in</h3><p data-t="signInSub">Your wallet proves who you are. No transaction, no fees.</p>
+  <button class="opt" data-login="phantom"><span class="lg lg-glyph lg-phantom"></span><span>Phantom<small>Solana</small></span></button>
+  <button class="opt" data-login="solflare"><span class="lg lg-glyph lg-solflare"></span><span>Solflare<small>Solana</small></span></button>
+  <button class="opt" data-login="metamask"><span class="lg lg-metamask"></span><span>MetaMask<small>Arc · EVM</small></span></button>
+  <a class="opt" id="ssoOpt" href="/api/auth/sso/start" hidden><svg class="i"><use href="#lock"/></svg><span id="ssoLabel">SSO</span></a>
+  <button class="close-x" data-close data-t="close">Close</button>
+</div></div>
+
+<div class="sheet" id="proSheet"><div class="sheet-card">
+  <h3>ClawdTrust Pro</h3><p id="proSub"></p>
+  <ul class="perks" id="perks"></ul>
+  <div id="methods"></div>
+  <div id="payBtns" class="paybtns"></div>
+  <p class="paystate" id="payState" hidden></p>
+  <button class="close-x" data-close data-t="close">Close</button>
+</div></div>
+
+<div class="sheet" id="ghSheet"><div class="sheet-card">
+  <h3 data-t="ghRepos">My GitHub repositories</h3><p id="ghWho"></p>
+  <label class="search glass"><svg class="i sm"><use href="#search"/></svg><input id="ghFilter" type="search" autocomplete="off" data-tp="ghFind"></label>
+  <div class="repolist" id="repoList"></div>
+  <button class="btn wide" id="ghOff" data-t="ghOff">Disconnect GitHub</button>
+  <button class="close-x" data-close data-t="close">Close</button>
+</div></div>
+
+<div class="sheet" id="ciSheet"><div class="sheet-card">
+  <h3 data-t="mCi">CI integrations</h3><p data-t="ciSub">Scan every pull request. Copy the snippet into your repository.</p>
+  <div class="seg" id="ciSeg"><button data-v="github">GitHub</button><button data-v="gitlab">GitLab</button><button data-v="bitbucket">Bitbucket</button><button data-v="cli">CLI</button></div>
+  <pre class="code mono" id="ciCode"></pre>
+  <button class="btn wide" id="ciCopy" data-t="copy">Copy</button>
+  <button class="close-x" data-close data-t="close">Close</button>
+</div></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

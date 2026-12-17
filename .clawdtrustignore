@@ -1,0 +1,10 @@
+# ClawdTrust s'analyse lui-même : ces fichiers CONTIENNENT les motifs de failles qu'il cherche
+# (règles, exemples d'entraînement), ils déclencheraient donc ses propres alertes.
+lib/rules.js
+lib/taint.js
+lib/knowncves.js
+lib/agents.js
+lib/api.js
+lib/quality.js
+training/
+memory/

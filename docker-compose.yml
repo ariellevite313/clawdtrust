@@ -1,0 +1,99 @@
+# ClawdTrust sur un serveur. Démarrage :  docker compose up -d
+# Fonctionne sur n'importe quel petit serveur Linux (1 Go de mémoire suffit), sans carte graphique.
+services:
+  clawdtrust:
+    build:
+      context: .
+      args:
+        # Création d'images : WITH_IMAGES=1 dans .env (compile le moteur, prévoir 4 Go de mémoire)
+        WITH_IMAGES: ${WITH_IMAGES:-0}
+    restart: unless-stopped
+    # Conteneur verrouillé : système en lecture seule, aucun droit superflu, mémoire et processus bornés.
+    # Même si un fichier piégé trouvait une faille dans un outil, il ne pourrait ni s'installer ni s'étendre.
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID]   # seulement pour préparer le dossier des données, puis abandonnés
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: ${MEM_LIMIT:-2g}   # 5g conseillé avec la création d'images
+    ports:
+      # Seulement sur la machine elle-même : le public passe par Caddy (HTTPS). Docker contourne le pare-feu sinon.
+      - "127.0.0.1:3000:3000"
+    environment:
+      - MAX_UPLOAD_MB=100
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+      - CLAWDTRUST_SALT=${CLAWDTRUST_SALT:-}
+      - PUBLIC_URL=${PUBLIC_URL:-}
+      - SESSION_SECRET=${SESSION_SECRET:-}
+      # Abonnement (Pro 6 $, Plus 10 $, Max 30 $ par mois) : adresses qui reçoivent les paiements
+      - TREASURY_SOLANA=${TREASURY_SOLANA:-}
+      # Portefeuille(s) administrateur du site, séparés par des virgules (adresse publique seulement)
+      - ADMIN_WALLETS=${ADMIN_WALLETS:-}
+      - TREASURY_ARC=${TREASURY_ARC:-}
+      - CLT_MINT=${CLT_MINT:-}
+      - SOLANA_RPC=${SOLANA_RPC:-}
+      - PRICE_PRO=${PRICE_PRO:-6}
+      - PRICE_PLUS=${PRICE_PLUS:-10}
+      - PRICE_MAX=${PRICE_MAX:-30}
+      # Sécurité : vraie adresse IP derrière Caddy, nouveaux comptes par réseau, alertes
+      - TRUST_PROXY=${TRUST_PROXY:-1}
+      - NEW_ACCOUNTS_PER_IP=${NEW_ACCOUNTS_PER_IP:-3}
+      - ALERT_WEBHOOK=${ALERT_WEBHOOK:-}
+      # Antivirus ClamAV (facultatif) : docker compose --profile antivirus up -d
+      - CLAMAV_HOST=${CLAMAV_HOST:-}
+      - FREE_WEEKLY=${FREE_WEEKLY:-15}
+      # Voix off des vidéos : phrases lues par jour (offre gratuite / Pro)
+      - VOICE_FREE_DAILY=${VOICE_FREE_DAILY:-30}
+      - VOICE_PRO_DAILY=${VOICE_PRO_DAILY:-800}
+      - PRO_WEEKLY=${PRO_WEEKLY:-500}
+      # Création d'images (offres payantes) : images par jour, durée maximale, mémoire du moteur
+      - IMAGE_DAILY_PRO=${IMAGE_DAILY_PRO:-10}
+      - IMAGE_DAILY_PLUS=${IMAGE_DAILY_PLUS:-30}
+      - IMAGE_DAILY_MAX=${IMAGE_DAILY_MAX:-100}
+      - IMAGE_TIMEOUT_MIN=${IMAGE_TIMEOUT_MIN:-15}
+      - IMAGE_MAX_MB=${IMAGE_MAX_MB:-4096}
+      - IMAGE_THREADS=${IMAGE_THREADS:-auto}
+      # SSO d'entreprise (facultatif)
+      - OIDC_ISSUER=${OIDC_ISSUER:-}
+      - OIDC_CLIENT_ID=${OIDC_CLIENT_ID:-}
+      - OIDC_CLIENT_SECRET=${OIDC_CLIENT_SECRET:-}
+      - OIDC_NAME=${OIDC_NAME:-}
+      - OIDC_ALLOWED_DOMAINS=${OIDC_ALLOWED_DOMAINS:-}
+    volumes:
+      - memoire:/app/memory
+      - donnees:/app/data
+      - ./models:/app/models:ro   # modèle d'images (scripts/image-engine.sh model)
+
+  # Antivirus ClamAV : chaque fichier reçu passe par lui avant d'être lu. Demande environ 1,5 Go de mémoire.
+  # Pour l'activer : mettre CLAMAV_HOST=clamav dans .env, puis  docker compose --profile antivirus up -d
+  # HTTPS automatique (profil « https », activé par l'installateur quand les ports 80/443 sont libres)
+  caddy:
+    image: caddy:2
+    profiles: [https]
+    restart: unless-stopped
+    depends_on: [clawdtrust]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificats:/data
+      - caddy_config:/config
+
+  clamav:
+    image: clamav/clamav:stable
+    profiles: [antivirus]
+    restart: unless-stopped
+    volumes:
+      - antivirus:/var/lib/clamav
+
+volumes:
+  certificats:
+  caddy_config:
+  antivirus:
+  memoire:
+  donnees:

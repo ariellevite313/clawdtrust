@@ -1,0 +1,32 @@
+{
+  "name": "clawdtrust",
+  "displayName": "ClawdTrust, Security scanner",
+  "description": "Finds security flaws while you code (secrets, injections, access control, game cheats, smart contracts, post-quantum crypto) and fixes them in one click. 100% local.",
+  "version": "1.0.0",
+  "publisher": "clawdtrust",
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "icon": "icon.png",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Linters", "Programming Languages", "Other"],
+  "keywords": ["security", "sast", "secrets", "vulnerability", "post-quantum", "solana", "autofix"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "clawdtrust.scanFile", "title": "ClawdTrust: Analyser ce fichier / Scan this file" },
+      { "command": "clawdtrust.scanWorkspace", "title": "ClawdTrust: Analyser tout le projet / Scan the whole project" },
+      { "command": "clawdtrust.fixAll", "title": "ClawdTrust: Appliquer les correctifs sûrs du fichier / Apply safe fixes in this file" },
+      { "command": "clawdtrust.clear", "title": "ClawdTrust: Effacer les alertes / Clear alerts" }
+    ],
+    "configuration": {
+      "title": "ClawdTrust",
+      "properties": {
+        "clawdtrust.scanOnSave": { "type": "boolean", "default": true, "description": "Analyser le fichier à chaque sauvegarde / Scan each file on save." },
+        "clawdtrust.scanOnOpen": { "type": "boolean", "default": true, "description": "Analyser le fichier à l'ouverture / Scan each file when opened." },
+        "clawdtrust.minimumSeverity": { "type": "string", "enum": ["crit", "high", "med", "low"], "default": "low", "description": "Niveau minimum affiché / Lowest severity shown." },
+        "clawdtrust.showQuality": { "type": "boolean", "default": true, "description": "Afficher aussi les lignes inutiles / Also show dead code hints." },
+        "clawdtrust.offline": { "type": "boolean", "default": false, "description": "Ne pas interroger OSV.dev ni deps.dev lors de l'analyse du projet / Do not query OSV.dev or deps.dev." }
+      }
+    }
+  }
+}

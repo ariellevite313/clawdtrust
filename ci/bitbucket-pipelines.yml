@@ -1,0 +1,42 @@
+# ClawdTrust pour Bitbucket, à copier dans bitbucket-pipelines.yml.
+# Le rapport et les annotations apparaissent dans l'onglet « Reports » de la pull request
+# et sur les lignes concernées du diff (Code Insights). Aucun jeton à créer : le proxy interne
+# de Bitbucket Pipelines authentifie les appels.
+
+definitions:
+  steps:
+    - step: &clawdtrust
+        name: ClawdTrust
+        image: node:22-alpine
+        clone:
+          depth: full
+        script:
+          - apk add --no-cache git curl >/dev/null
+          - git clone --depth 1 https://github.com/ClawdTrust/clawdtrust.git /tmp/clawdtrust
+          - |
+            OPTS=""
+            if [ -n "$BITBUCKET_PR_DESTINATION_BRANCH" ]; then
+              git fetch origin "$BITBUCKET_PR_DESTINATION_BRANCH" || true
+              OPTS="--modifies-depuis origin/$BITBUCKET_PR_DESTINATION_BRANCH"
+            fi
+            set +e
+            node /tmp/clawdtrust/cli.js . $OPTS --echec-si high --sorties bitbucket=clawdtrust-bb.json,markdown=clawdtrust.md
+            CODE=$?
+            set -e
+            API="http://api.bitbucket.org/2.0/repositories/$BITBUCKET_REPO_FULL_NAME/commit/$BITBUCKET_COMMIT/reports/clawdtrust"
+            node -e 'const r=require("./clawdtrust-bb.json");require("fs").writeFileSync("report.json",JSON.stringify(r.report));const a=r.annotations;for(let i=0;i<a.length;i+=100)require("fs").writeFileSync("ann-"+(i/100)+".json",JSON.stringify(a.slice(i,i+100)))'
+            curl -sS --proxy http://localhost:29418 -X PUT "$API" -H "Content-Type: application/json" --data @report.json >/dev/null || echo "Rapport non publié."
+            for f in ann-*.json; do
+              [ -e "$f" ] && curl -sS --proxy http://localhost:29418 -X POST "$API/annotations" -H "Content-Type: application/json" --data @"$f" >/dev/null || true
+            done
+            exit $CODE
+        artifacts:
+          - clawdtrust.md
+
+pipelines:
+  pull-requests:
+    '**':
+      - step: *clawdtrust
+  branches:
+    main:
+      - step: *clawdtrust

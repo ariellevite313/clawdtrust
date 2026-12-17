@@ -1,0 +1,21 @@
+# Fly.io : fly launch --copy-config --no-deploy, puis fly volumes create donnees --size 1, puis fly deploy
+app = "clawdtrust"
+primary_region = "cdg"
+[build]
+  dockerfile = "Dockerfile"
+[env]
+  PORT = "3000"
+  TRUST_PROXY = "1"
+[[mounts]]
+  source = "donnees"
+  destination = "/app/data"
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "off"
+  min_machines_running = 1
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/health"
+    interval = "30s"
+    timeout = "5s"

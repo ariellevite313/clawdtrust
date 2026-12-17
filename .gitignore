@@ -1,0 +1,7 @@
+node_modules
+.env
+.env.*
+*.pem
+id.json
+keypair*.json
+.vercel

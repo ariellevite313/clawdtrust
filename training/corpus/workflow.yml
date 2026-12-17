@@ -1,0 +1,9 @@
+# CHEMIN: .github/workflows/pr.yml
+# ATTENDU: Workflow pull_request_target
+# ATTENDU: Injection dans un workflow
+on: pull_request_target
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Merci pour ${{ github.event.pull_request.title }}" # VULN:cmd

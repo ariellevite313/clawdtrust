@@ -1,0 +1,91 @@
+/* Paramètres : présentation inspirée des paramètres de Claude, en noir et blanc */
+.noscroll,.noscroll body{overflow:hidden}
+.settings{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.32);padding:24px}
+.settings.open{display:flex;animation:sfade .18s ease}
+@keyframes sfade{from{opacity:0}to{opacity:1}}
+.spanel{width:min(1040px,100%);height:min(760px,100%);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 90px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
+.shead{display:flex;align-items:center;gap:10px;padding:22px 26px 10px}
+.shead h2{flex:1;margin:0;font-size:26px;font-weight:600;letter-spacing:-.025em}
+.shead .sback{display:none}
+.shead .sback .i{transform:rotate(90deg)}
+.snav button .i:last-child{transform:rotate(-90deg)}
+.srow.nb{border-bottom:0;padding-bottom:0}
+.sbody{flex:1;display:grid;grid-template-columns:230px 1fr;gap:28px;padding:10px 26px 0;min-height:0}
+.snav{display:flex;flex-direction:column;gap:2px;overflow:auto;padding-bottom:20px}
+.snav button{display:flex;align-items:center;gap:12px;border:0;background:none;color:var(--ink);font:500 15px/1 Geist,system-ui,sans-serif;text-align:left;padding:11px 12px;border-radius:10px;cursor:pointer}
+.snav button:hover{background:var(--bg2)}
+.snav button.on{background:var(--bg3)}
+.snav button span{flex:1}
+.snav button .i:last-child{display:none}
+.spane{overflow:auto;padding:0 6px 40px 0;min-width:0}
+.spane h3{font-size:19px;font-weight:600;letter-spacing:-.015em;margin:6px 0 6px}
+.spane h4{font-size:15px;font-weight:600;margin:28px 0 12px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.srow.col{flex-direction:column;align-items:stretch;gap:12px}
+.sl{min-width:0}
+.sl b{display:block;font-size:15px;font-weight:600}
+.sl p{margin:5px 0 0;color:var(--mute);font-size:14px;line-height:1.45;max-width:58ch}
+.sc{flex:none;display:flex;align-items:center;gap:8px}
+.slead{color:var(--mute);font-size:14.5px;line-height:1.5;margin:4px 0 6px;max-width:66ch}
+.snote{color:var(--mute);font-size:13.5px;margin:10px 0 0}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px}
+.settings .pill{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:600}
+.settings .btn.sm{min-height:36px;padding:0 16px;font-size:14px}
+/* interrupteur */
+.switch{width:46px;height:28px;border-radius:999px;border:0;background:var(--bg3);position:relative;cursor:pointer;flex:none;transition:background .2s}
+.switch i{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch.on{background:var(--ink)}
+.switch.on i{transform:translateX(18px);background:var(--bg)}
+.switch:disabled{opacity:.45;cursor:default}
+/* champs à copier */
+.sfield{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:8px 8px 8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.sfield code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 13px "Geist Mono",ui-monospace,monospace}
+.skey{border:1px solid var(--ink);border-radius:16px;padding:16px 18px;margin:14px 0;display:grid;gap:6px}
+.skey p{margin:0 0 4px;color:var(--mute);font-size:13.5px}
+.skey .btn{justify-self:start;margin-top:6px}
+.knew{display:flex;gap:8px;margin:12px 0}
+.knew input{flex:1;min-width:0;height:38px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:14px}
+.klist{display:grid}
+.kitem{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.kitem b{display:block;font-size:14.5px}
+.kitem small{display:block;color:var(--mute);font-size:12.5px;margin-top:3px}
+.gtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.gtabs button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;height:34px;padding:0 14px;font:500 13.5px Geist,system-ui,sans-serif;cursor:pointer}
+.gtabs button{display:inline-flex;align-items:center;gap:8px}
+.gtabs .lg-glyph{width:17px;height:17px;background:currentColor!important}
+.gtabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gbody p{margin:0 0 10px;font-size:14px;line-height:1.5}
+.gcode{margin:0 0 10px;padding:14px 16px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font:500 12.5px/1.6 "Geist Mono",ui-monospace,monospace;white-space:pre-wrap;word-break:break-all}
+.smeter{display:flex;align-items:center;gap:12px}
+.smeter .meter{flex:1}
+.smeter span{font-weight:600;font-size:14px}
+
+/* Téléphone : plein écran, la liste puis le détail (comme dans l'app Claude) */
+@media (max-width:759px){
+  .settings{padding:0;background:var(--bg)}
+  .spanel{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}
+  .shead{padding:calc(14px + env(safe-area-inset-top)) 16px 8px}
+  .shead h2{font-size:22px}
+  .sbody{display:block;padding:0 16px;overflow:auto}
+  .snav button{padding:15px 4px;border-radius:0;border-bottom:1px solid var(--line);font-size:16px}
+  .snav button.on{background:none}
+  .snav button .i:last-child{display:block;color:var(--mute)}
+  .settings.detail .snav{display:none}
+  .settings:not(.detail) .spane{display:none}
+  .settings.detail .shead .sback{display:inline-flex}
+  .spane{padding:0 0 calc(30px + env(safe-area-inset-bottom))}
+  .spane h3{display:none}
+  .srow{flex-wrap:wrap;gap:12px}
+  .srow:has(.switch){flex-wrap:nowrap}
+  .srow .sc{width:100%}
+  .srow .sc:has(.switch),.srow .sc:has(.pill),.srow .sc:has(.mono){width:auto}
+}
+
+/* Administration */
+.adform{display:flex;flex-direction:column;gap:10px;margin:8px 0 18px}
+.adform input{width:100%;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid var(--g-line);background:transparent;color:inherit;font:inherit;font-size:14px}
+.adform input#adGD{width:84px}
+.adline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.adlist{display:flex;flex-direction:column;margin:6px 0 18px;border-top:1px solid var(--g-line)}
+.adlist>div{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--g-line);min-width:0}
+.adlist small{color:var(--g-mute);overflow-wrap:anywhere}
